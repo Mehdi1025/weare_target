@@ -1,5 +1,7 @@
 import { jobs } from "@/content/jobs";
 import { site } from "@/content/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageGraph } from "@/lib/seo/jsonld";
 import { seoCopy } from "@/lib/seo/copy";
 import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/layout/PageHero";
@@ -22,12 +24,26 @@ const perks = [
 ];
 
 export default function CareerPage() {
+  const ld = buildPageGraph({
+    path: "/career",
+    pageName: seoCopy.career.title,
+    pageDescription: seoCopy.career.description,
+    breadcrumbs: [
+      { name: "Accueil", path: "/" },
+      { name: "Carrière", path: "/career" },
+    ],
+  });
   return (
     <>
+      <JsonLd data={ld} />
       <PageHero
         n="12"
         label="Carrière"
-        title="Rejoindre la cible"
+        title={seoCopy.career.h1}
+        breadcrumbs={[
+          { name: "Accueil", href: "/" },
+          { name: "Carrière", href: "/career" },
+        ]}
         intro="Nous cherchons des profils exigeants, curieux et autonomes, qui préfèrent les résultats aux réunions."
       />
 

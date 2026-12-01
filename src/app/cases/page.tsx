@@ -31,7 +31,11 @@ export default function CasesPage() {
       <PageHero
         n="04"
         label="Réalisations"
-        title="L’empreinte Target"
+        title={seoCopy.cases.h1}
+        breadcrumbs={[
+          { name: "Accueil", href: "/" },
+          { name: "Réalisations", href: "/cases" },
+        ]}
         intro="Une sélection de collaborations qui reflètent notre exigence, notre créativité et notre manière de concevoir des marques qui se démarquent."
       />
       {featuredCase && (

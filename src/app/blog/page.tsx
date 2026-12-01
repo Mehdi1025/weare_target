@@ -31,7 +31,11 @@ export default function BlogPage() {
       <PageHero
         n="11"
         label="Analyses & ressources"
-        title="Articles marketing & communication"
+        title={seoCopy.blog.h1}
+        breadcrumbs={[
+          { name: "Accueil", href: "/" },
+          { name: "Blog", href: "/blog" },
+        ]}
         intro="Conseils branding, stratégie digitale, réseaux sociaux — et les retours d’expérience de nos projets clients."
       />
       <section className="shell pb-24">

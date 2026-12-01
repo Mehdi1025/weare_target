@@ -1,168 +1,93 @@
 import Link from "next/link";
 import type { LocalSection } from "@/components/seo/LocalSeoPage";
 
-/** Bloc zone d’intervention (NAP Illzach / Mulhouse) — réutilisé sur les pages locales */
-export const localZoneSection: LocalSection = {
-  h: "Zone d’intervention",
-  body: [
-    "Depuis notre bureau à Illzach, nous accompagnons les entreprises de l’agglomération mulhousienne et du Haut-Rhin — en présentiel ou à distance.",
-    "Mulhouse, Illzach, Riedisheim, Rixheim, Kingersheim, Wittenheim, Saint-Louis, Colmar, Bâle (Suisse), et l’ensemble de la France lorsque le projet s’y prête.",
-  ],
-};
+const zoneCities =
+  "Mulhouse, Illzach, Riedisheim, Rixheim, Kingersheim, Wittenheim, Saint-Louis, Colmar, Bâle (Suisse), et la France entière à distance.";
 
 export const agenceMarketingMulhouseFaq = [
   {
-    q: "Pourquoi choisir une agence marketing à Mulhouse plutôt qu’à Paris ?",
-    a: "Vous gardez un interlocuteur proche du terrain alsacien, avec des rendez-vous possibles sur place, tout en bénéficiant d’une exécution digitale au niveau national. Nous accompagnons aussi des clients hors région.",
+    q: "En quoi votre agence marketing à Mulhouse diffère d’un prestataire national ?",
+    a: "Vous gardez un interlocuteur qui connaît le tissu économique alsacien, avec rendez-vous possibles à Illzach, tout en bénéficiant d’outils et d’exécutions au niveau national.",
   },
   {
-    q: "Quels types d’entreprises accompagnez-vous ?",
-    a: "Commerces, indépendants, PME, associations et jeunes marques — de l’identité visuelle au site web, en passant par les réseaux sociaux, la publicité et les outils métiers.",
+    q: "Pouvez-vous prendre en charge identité, site, social et publicité en même temps ?",
+    a: "Oui : nous construisons une feuille de route unique. Chaque prestation est pensée pour renforcer les autres — pas des silos livrés en parallèle.",
   },
   {
-    q: "Combien de temps pour obtenir un devis ?",
-    a: "Nous répondons sous 24 h après votre message sur le formulaire de contact ou par e-mail.",
+    q: "Travaillez-vous uniquement avec des entreprises de Mulhouse ?",
+    a: "Non. Nous sommes basés à Illzach, mais accompagnons des clients dans tout le Haut-Rhin, en Alsace, en France et en Suisse selon le projet.",
   },
   {
-    q: "Proposez-vous uniquement du présentiel ?",
-    a: "Non. Rendez-vous à Mulhouse ou en visioconférence selon votre préférence.",
+    q: "Quel est le premier pas pour lancer un projet ?",
+    a: "Envoyez-nous un message via le formulaire de contact : nous revenons sous 24 h avec une première orientation et, si besoin, un créneau d’échange.",
+  },
+  {
+    q: "Proposez-vous des forfaits ou uniquement du sur mesure ?",
+    a: "Les abonnements community manager sont forfaitisés (à partir de 299 € HT/mois). Branding, sites, publicité et outils métier sont chiffrés sur devis après cadrage.",
   },
 ];
 
 export const agenceMarketingMulhouseSections: LocalSection[] = [
   {
-    h: "Pourquoi une agence marketing locale à Mulhouse",
+    h: "Une agence marketing ancrée à Mulhouse et Illzach",
     body: [
-      "Mulhouse est une ville d’entrepreneurs, d’artisans et de marques en croissance. Le besoin n’est pas un logo de plus : c’est une présence claire, cohérente et efficace — en boutique, sur le web et sur les réseaux.",
-      "Target Agency est implantée à Mulhouse. Nous connaissons le tissu économique du Sud Alsace : commerces de centre-ville, PME industrielles, associations de quartier, créateurs indépendants. Pas de discours générique importé d’ailleurs : nous partons de votre réalité.",
-      "Une agence de communication à Mulhouse vous évite les allers-retours inutiles : briefs en présentiel si besoin, compréhension du contexte local, et exécution qui respecte vos contraintes de temps et de budget. Le reste se fait aussi bien à distance, quand c’est plus efficace.",
-      "Notre promesse tient en une ligne : votre image, notre cible. Pas de bla-bla, pas de promesses floues — des livrables, un calendrier, un interlocuteur.",
+      "L’agglomération mulhousienne réunit industriels, commerces de proximité, associations et créateurs qui doivent être visibles sans diluer leur message. Target Agency est implantée au Centre d’Affaires Ulysse, à Illzach : assez proche pour un café projet, assez structurée pour piloter des campagnes à l’échelle nationale.",
+      "Nous ne vendons pas une liste de prestations déconnectées : stratégie de marque, identité, site, contenus, réseaux, acquisition et outils sont articulés autour d’un même objectif — transformer votre visibilité en contacts qualifiés.",
     ],
   },
   {
-    h: "Nos services — un seul partenaire, de l’identité aux outils",
+    h: "Prestations complémentaires",
     body: [
-      "Branding et identité visuelle, création de sites web, stratégie digitale et réseaux sociaux, acquisition publicitaire, production de contenus, CRM et automatisation : chaque brique est pensée pour tenir ensemble.",
+      "Chaque page ci-dessous détaille une facette de notre travail. Elles partagent le même NAP et le même interlocuteur, pour éviter les ruptures entre logo, site et animation des réseaux.",
       <>
-        Découvrez aussi nos pages dédiées :{" "}
         <Link href="/identite-visuelle-mulhouse" className="text-accent hover:text-bone">
-          identité visuelle à Mulhouse
+          Identité visuelle à Mulhouse
         </Link>
-        ,{" "}
+        {" · "}
         <Link href="/creation-site-internet-mulhouse" className="text-accent hover:text-bone">
-          création de site internet
-        </Link>{" "}
-        et{" "}
-        <Link href="/community-manager-mulhouse" className="text-accent hover:text-bone">
-          community manager
+          Création de site internet
         </Link>
-        .
+        {" · "}
+        <Link href="/community-manager-mulhouse" className="text-accent hover:text-bone">
+          Community manager
+        </Link>
+        {" · "}
+        <Link href="/about-us" className="text-accent hover:text-bone">
+          Notre approche
+        </Link>
       </>,
     ],
   },
   {
-    h: "Notre méthode en quatre étapes",
+    h: "Pilotage : de la découverte à la croissance",
     body: [
-      "01 — Découverte & analyse : nous plongeons dans votre marque, votre marché et vos objectifs pour identifier les vrais leviers de croissance.",
-      "02 — Stratégie & créativité : une direction claire et une ligne créative qui vous démarque durablement.",
-      "03 — Création & développement : identité, site web, contenus, outils — livrés prêts à l’emploi.",
-      "04 — Lancement & croissance : campagnes pilotées et process automatisés pour transformer la visibilité en résultats.",
+      "Découverte & analyse — nous auditons votre marque, vos concurrents locaux ou nationaux et les canaux déjà en place.",
+      "Stratégie & créativité — une promesse claire, un territoire de marque et un plan de production réaliste.",
+      "Production — identité, site, contenus, paramétrage publicitaire et automatisations livrés prêts à l’emploi.",
+      "Suivi — reporting, optimisations et itérations pour faire monter la qualité des leads, pas seulement le volume de vues.",
     ],
   },
   {
-    h: "Réalisations proches de chez vous",
+    h: "Références proches de notre zone",
     body: [
       <>
         <Link href="/cases/latifa-b" className="text-accent hover:text-bone">
           Latifa B.
         </Link>{" "}
-        — identité visuelle et direction artistique pour une marque de mode à Mulhouse et Sausheim.
+        — direction artistique et univers visuel pour une marque de mode à Mulhouse.
       </>,
       <>
         <Link href="/cases/bz-family" className="text-accent hover:text-bone">
           Bz Family
         </Link>{" "}
-        — site web et outils pour une association de Bourtzwiller, dans l’agglomération mulhousienne.
+        — site et outils pour une association de l’agglomération mulhousienne.
       </>,
       <>
-        Voir toutes nos{" "}
+        Voir le détail sur{" "}
         <Link href="/cases" className="text-accent hover:text-bone">
-          réalisations
-        </Link>
-        .
-      </>,
-    ],
-  },
-  localZoneSection,
-  {
-    h: "Nous contacter",
-    body: [
-      <>
-        Un projet à lancer ?{" "}
-        <Link href="/contacts" className="text-accent hover:text-bone">
-          Parlons-en
+          nos réalisations
         </Link>{" "}
-        — réponse sous 24 h.
-      </>,
-    ],
-  },
-];
-
-export const creationSiteSections: LocalSection[] = [
-  {
-    h: "Pourquoi un site sur mesure à Mulhouse",
-    body: [
-      "Un site vitrine ou une boutique en ligne, c’est souvent le premier rendez-vous entre votre marque et un client. Il doit charger vite, rassurer et proposer une action claire — surtout sur mobile.",
-      "Nous concevons des expériences digitales modernes pour les entreprises d’Alsace : design responsive, parcours lisible, technique solide.",
-    ],
-  },
-  {
-    h: "Ce que nous livrons",
-    body: [
-      "Conception UX/UI personnalisée, design moderne, optimisation de l’expérience utilisateur, mise en ligne et suivi : le livrable est un site prêt à convertir, pas une maquette oubliée dans un dossier.",
-      "Nous travaillons avec les stacks adaptées au projet — vitrine Next.js, Shopify pour l’e-commerce, ou outil métier sur mesure quand la situation l’exige.",
-      "Chaque page répond à une intention : rassurer, expliquer, convertir. Le mobile est traité en priorité, car c’est souvent le premier contact avec votre marque.",
-    ],
-  },
-  {
-    h: "Méthode",
-    body: [
-      "Découverte de vos objectifs, stratégie de contenu et d’architecture, création et développement, puis lancement avec les bons outils de suivi.",
-    ],
-  },
-  {
-    h: "Exemples",
-    body: [
-      <>
-        Site associatif{" "}
-        <Link href="/cases/bz-family" className="text-accent hover:text-bone">
-          Bz Family
-        </Link>{" "}
-        ; landing{" "}
-        <Link href="/cases/copifi" className="text-accent hover:text-bone">
-          CopiFi
-        </Link>
-        . Retour à l’
-        <Link href="/agence-marketing-mulhouse" className="text-accent hover:text-bone">
-          agence marketing à Mulhouse
-        </Link>
-        .
-      </>,
-    ],
-  },
-  localZoneSection,
-  {
-    h: "Autres pages locales",
-    body: [
-      <>
-        <Link href="/identite-visuelle-mulhouse" className="text-accent hover:text-bone">
-          Identité visuelle
-        </Link>
-        ,{" "}
-        <Link href="/community-manager-mulhouse" className="text-accent hover:text-bone">
-          community manager
-        </Link>{" "}
-        et{" "}
+        ou demander un devis via{" "}
         <Link href="/contacts" className="text-accent hover:text-bone">
           contact
         </Link>
@@ -170,141 +95,263 @@ export const creationSiteSections: LocalSection[] = [
       </>,
     ],
   },
-];
-
-export const communityManagerSections: LocalSection[] = [
   {
-    h: "Community manager à Mulhouse : régularité et image de marque",
+    h: "Zone d’intervention",
     body: [
-      "Publier « quand on a le temps » ne construit rien. Nous structurons votre présence Instagram, Facebook et TikTok avec un calendrier éditorial, des formats adaptés et un ton cohérent.",
-    ],
-  },
-  {
-    h: "Nos abonnements réseaux sociaux",
-    body: [
-      "Socle — 299 € HT / mois (358,80 € TTC) : Instagram + Facebook, 13 publications / mois, calendrier éditorial, kit d’identité offert.",
-      "Rythme — 449 € HT / mois (538,80 € TTC) : plus de reels et modération des commentaires.",
-      "Traction — 699 € HT / mois (838,80 € TTC) : ajout TikTok, 22 publications, reporting mensuel.",
-      "Sites, identité, publicité et outils : sur devis selon votre projet.",
-    ],
-  },
-  {
-    h: "Pour qui",
-    body: [
-      "Commerces, restaurants, indépendants et PME de Mulhouse et du Haut-Rhin qui veulent une présence régulière sans recruter en interne.",
-      <>
-        Voir l’
-        <Link href="/agence-marketing-mulhouse" className="text-accent hover:text-bone">
-          agence marketing à Mulhouse
-        </Link>{" "}
-        et nos{" "}
-        <Link href="/cases" className="text-accent hover:text-bone">
-          réalisations
-        </Link>
-        .
-      </>,
-    ],
-  },
-  localZoneSection,
-  {
-    h: "Voir aussi",
-    body: [
-      <>
-        <Link href="/creation-site-internet-mulhouse" className="text-accent hover:text-bone">
-          Création de site
-        </Link>
-        ,{" "}
-        <Link href="/identite-visuelle-mulhouse" className="text-accent hover:text-bone">
-          identité visuelle
-        </Link>
-        ,{" "}
-        <Link href="/cases" className="text-accent hover:text-bone">
-          réalisations
-        </Link>
-        .
-      </>,
-    ],
-  },
-];
-
-export const identiteVisuelleSections: LocalSection[] = [
-  {
-    h: "Identité visuelle à Mulhouse : une marque reconnaissable",
-    body: [
-      "Logo, palette, typographies, charte graphique : nous construisons un système visuel que vos clients retiennent — sur l’enseigne, le site, les réseaux et les supports print.",
-    ],
-  },
-  {
-    h: "Livrable",
-    body: [
-      "Une identité complète, prête à l’emploi : logo, univers graphique, règles de déclinaison et supports de communication cohérents.",
-    ],
-  },
-  {
-    h: "Références locales",
-    body: [
-      <>
-        <Link href="/cases/latifa-b" className="text-accent hover:text-bone">
-          Latifa B.
-        </Link>{" "}
-        — monogramme, charte bordeaux et crème, direction artistique pour une boutique de mode.
-      </>,
-      <>
-        Page pilier :{" "}
-        <Link href="/agence-marketing-mulhouse" className="text-accent hover:text-bone">
-          agence marketing Mulhouse
-        </Link>
-        .
-      </>,
-    ],
-  },
-  localZoneSection,
-  {
-    h: "Aller plus loin",
-    body: [
-      <>
-        <Link href="/community-manager-mulhouse" className="text-accent hover:text-bone">
-          Community manager
-        </Link>
-        ,{" "}
-        <Link href="/creation-site-internet-mulhouse" className="text-accent hover:text-bone">
-          création de site
-        </Link>
-        ,{" "}
-        <Link href="/contacts" className="text-accent hover:text-bone">
-          devis gratuit
-        </Link>
-        .
-      </>,
+      "Rendez-vous au bureau d’Illzach ou en visio : nous couvrons le Sud Alsace et au-delà.",
+      zoneCities,
     ],
   },
 ];
 
 export const creationSiteFaq = [
   {
-    q: "Proposez-vous Shopify et sites vitrines ?",
-    a: "Oui. Nous adaptons la technologie au projet : vitrine, landing, e-commerce ou plateforme métier.",
+    q: "Travaillez-vous en Next.js, Shopify ou WordPress ?",
+    a: "Nous choisissons la stack selon le besoin : vitrine Next.js pour la performance, Shopify pour l’e-commerce, ou développement sur mesure quand le métier l’exige.",
   },
   {
-    q: "Quel délai pour un site ?",
-    a: "Comptez en général 4 à 8 semaines pour un site sur mesure, selon le périmètre convenu dès le départ.",
+    q: "Le site sera-t-il optimisé pour le référencement local à Mulhouse ?",
+    a: "Oui : structure sémantique, métadonnées, performance mobile et contenus pensés pour vos requêtes locales font partie du livrable de base.",
+  },
+  {
+    q: "Proposez-vous la rédaction des textes ?",
+    a: "Nous pouvons rédiger ou relire vos contenus pour garder un ton aligné avec votre marque et vos objectifs de conversion.",
+  },
+  {
+    q: "Quel délai pour un site vitrine sur mesure ?",
+    a: "Comptez en général quatre à huit semaines entre le cadrage validé et la mise en ligne, selon le nombre de pages et les intégrations.",
+  },
+  {
+    q: "Assurez-vous la maintenance après lancement ?",
+    a: "Nous proposons un accompagnement post-lancement (mises à jour, évolutions, SEO technique) sur devis ou forfait selon le périmètre.",
+  },
+];
+
+export const creationSiteSections: LocalSection[] = [
+  {
+    h: "Un site internet pensé pour convertir, pas seulement pour « exister »",
+    body: [
+      "À Mulhouse comme ailleurs, la majorité des premiers contacts passent par le mobile. Nous concevons des parcours courts : message clair dès l’écran d’accueil, preuves de confiance, appel à l’action visible sans scroller indéfiniment.",
+      "L’objectif n’est pas un effet wow éphémère : c’est un actif commercial qui charge vite, se référence correctement et reste maintenable.",
+    ],
+  },
+  {
+    h: "Livrables techniques et éditoriaux",
+    body: [
+      "Architecture de contenu, maquettes UX/UI responsive, intégration, formulaires, mesure (analytics), accessibilité de base et formation à la prise en main.",
+      "Chaque template répond à une intention : rassurer, expliquer, convaincre, convertir. Les visuels proviennent de votre identité ou de shootings produits si le projet le prévoit.",
+    ],
+  },
+  {
+    h: "Processus de création en cinq temps",
+    body: [
+      "01 — Cadrage : objectifs, publics, fonctionnalités indispensables vs souhaitables.",
+      "02 — Architecture & wireframes : priorité au mobile et aux parcours les plus rentables.",
+      "03 — Design UI & prototypage : charte respectée, composants réutilisables.",
+      "04 — Développement & intégrations : CMS ou stack sur mesure, tests multi-navigateurs.",
+      "05 — Mise en ligne & suivi : déploiement, Search Console, correctifs post-launch.",
+    ],
+  },
+  {
+    h: "Projets web récents",
+    body: [
+      <>
+        <Link href="/cases/copifi" className="text-accent hover:text-bone">
+          CopiFi
+        </Link>{" "}
+        — landing orientée conversion, lisible et rapide.
+      </>,
+      <>
+        <Link href="/cases/dripmycard" className="text-accent hover:text-bone">
+          DripMyCard
+        </Link>{" "}
+        — vitrine produit avec parcours de prise de contact clarifié.
+      </>,
+      <>
+        Besoin d’une vue d’ensemble ?{" "}
+        <Link href="/agence-marketing-mulhouse" className="text-accent hover:text-bone">
+          Agence marketing Mulhouse
+        </Link>
+        ,{" "}
+        <Link href="/identite-visuelle-mulhouse" className="text-accent hover:text-bone">
+          identité visuelle
+        </Link>
+        ,{" "}
+        <Link href="/community-manager-mulhouse" className="text-accent hover:text-bone">
+          community manager
+        </Link>
+        .
+      </>,
+    ],
+  },
+  {
+    h: "Zone d’intervention",
+    body: [
+      "Ateliers en présentiel à Illzach ou workshops en visio : nous livrons des sites pour des équipes situées dans tout le Haut-Rhin.",
+      zoneCities,
+    ],
   },
 ];
 
 export const communityFaq = [
   {
-    q: "Gérez-vous la modération ?",
-    a: "À partir de l’abonnement Rythme, nous modérons commentaires et messages sur Instagram et Facebook.",
+    q: "Quels réseaux couvrent vos abonnements community manager ?",
+    a: "Socle et Rythme incluent Instagram et Facebook ; Traction ajoute TikTok. Nous adaptons les formats (carrousel, reel, story) au réseau et à votre offre.",
   },
   {
-    q: "Le kit d’identité est-il vraiment inclus ?",
-    a: "Oui sur les trois abonnements réseaux sociaux (valeur indiquée sur le site : 490 €).",
+    q: "Qui rédige et publie les contenus ?",
+    a: "Notre équipe prépare le calendrier, les visuels et les légendes. Vous validez en amont ; nous gérons la programmation et le suivi des performances.",
+  },
+  {
+    q: "À partir de quel forfait gérez-vous les commentaires ?",
+    a: "La modération des commentaires et messages est incluse à partir de l’abonnement Rythme (449 € HT/mois).",
+  },
+  {
+    q: "Le kit d’identité offert comprend quoi ?",
+    a: "Sur les trois abonnements, nous inclons un kit visuel cohérent (modèles, couleurs, typographies) pour uniformiser vos publications — valeur affichée 490 €.",
+  },
+  {
+    q: "Peut-on coupler le community management et la publicité Meta ?",
+    a: "Oui. Nous pilotons souvent contenus organiques et campagnes payantes ensemble pour renforcer la portée sur Mulhouse, l’Alsace ou un ciblage national.",
+  },
+];
+
+export const communityManagerSections: LocalSection[] = [
+  {
+    h: "Community manager : transformer les réseaux en rendez-vous réguliers",
+    body: [
+      "Pour une boutique, un restaurant ou une PME de Mulhouse, l’enjeu n’est pas de « poster plus », mais de publier avec une ligne éditoriale lisible : qui vous êtes, ce que vous proposez, pourquoi vous faire confiance.",
+      "Nous construisons un rythme tenable — calendrier, production, validation — pour que vos comptes restent vivants même quand vous êtes sur le terrain.",
+    ],
+  },
+  {
+    h: "Formats, ligne éditoriale et reporting",
+    body: [
+      "Reels, carrousels pédagogiques, coulisses, offres du moment : les formats sont choisis selon votre audience et votre capacité de production.",
+      "Chaque mois, vous savez ce qui part en ligne, pourquoi, et ce qui a généré portée ou interactions. L’abonnement Traction ajoute un reporting mensuel détaillé.",
+    ],
+  },
+  {
+    h: "Abonnements (HT / mois)",
+    body: [
+      "Socle — 299 € (13 posts/mois, Instagram + Facebook, kit d’identité offert).",
+      "Rythme — 449 € (davantage de reels, modération commentaires).",
+      "Traction — 699 € (ajout TikTok, 22 publications, reporting avancé).",
+      "Branding, site web ou ads : sur devis — voir la page agence ou le formulaire contact.",
+    ],
+  },
+  {
+    h: "Exemple de direction visuelle",
+    body: [
+      <>
+        L’univers couleurs et typographies de{" "}
+        <Link href="/cases/latifa-b" className="text-accent hover:text-bone">
+          Latifa B.
+        </Link>{" "}
+        montre comment une identité forte alimente ensuite les réseaux sans dénaturation.
+      </>,
+      <>
+        <Link href="/creation-site-internet-mulhouse" className="text-accent hover:text-bone">
+          Création de site
+        </Link>
+        ,{" "}
+        <Link href="/contacts" className="text-accent hover:text-bone">
+          devis community
+        </Link>
+        ,{" "}
+        <Link href="/cases" className="text-accent hover:text-bone">
+          réalisations
+        </Link>
+        .
+      </>,
+    ],
+  },
+  {
+    h: "Zone d’intervention",
+    body: [
+      "Prises de vue possibles en Haut-Rhin ; production et community management assurés depuis Illzach pour toute l’agglomération.",
+      zoneCities,
+    ],
   },
 ];
 
 export const identiteFaq = [
   {
-    q: "Travaillez-vous sur une marque déjà existante ?",
-    a: "Oui : refonte, extension ou nouveaux supports en respectant ou en faisant évoluer l’identité actuelle.",
+    q: "Quels livrables composent une identité visuelle complète ?",
+    a: "Logo et déclinaisons, palette, typographies, règles d’usage, templates réseaux et supports print essentiels — le tout documenté dans une charte exploitable par vos équipes.",
+  },
+  {
+    q: "Peut-on faire évoluer une identité existante plutôt qu’une refonte totale ?",
+    a: "Oui. Nous auditons ce qui fonctionne, ce qui vieillit et ce qui manque, puis proposons une évolution maîtrisée pour ne pas perdre la reconnaissance acquise.",
+  },
+  {
+    q: "Incluez-vous la direction artistique photo ou vidéo ?",
+    a: "Nous pouvons produire ou art-diriger des shootings selon le projet, en coordination avec votre site ou vos campagnes.",
+  },
+  {
+    q: "Comment se déroule un atelier de positionnement ?",
+    a: "Session(s) d’échange à Illzach ou en visio : valeur, cible, concurrence, promesse. Nous en faisons une base écrite avant d’entrer dans la création graphique.",
+  },
+  {
+    q: "L’identité est-elle livrée pour le web et l’impression ?",
+    a: "Oui : fichiers adaptés aux écrans, aux impressions offset/numerique et aux réseaux (ratios, fichiers sources, nomenclature claire).",
+  },
+];
+
+export const identiteVisuelleSections: LocalSection[] = [
+  {
+    h: "Identité visuelle : donner une silhouette à votre marque à Mulhouse",
+    body: [
+      "Dans une ville commerçante comme Mulhouse, les marques se croisent vite. Une identité nette — logo mémorable, couleurs tenues, typographies distinctives — évite de ressembler à « encore une agrégation de tendances Pinterest ».",
+      "Nous construisons un système : pas uniquement un logo isolé, mais une grammaire visuelle que vos équipes peuvent appliquer sur l’enseigne, le site, les réseaux et les documents internes.",
+    ],
+  },
+  {
+    h: "Atelier, concepts et charte graphique",
+    body: [
+      "Atelier de cadrage, explorations formelles, sélection orientée par des critères objectifs (lisibilité, déclinabilité, différenciation locale ou nationale).",
+      "La charte documente couleurs, espacements, cohabitation logo/texte, interdits et exemples réels — pour que la marque tienne, même sans nous à chaque fichier.",
+    ],
+  },
+  {
+    h: "Du print au digital",
+    body: [
+      "Cartes, enseignes, menus, affiches, interfaces web, templates Instagram : chaque support suit les mêmes règles. Nous préparons des fichiers prêts pour imprimeurs et développeurs.",
+    ],
+  },
+  {
+    h: "Références branding",
+    body: [
+      <>
+        <Link href="/cases/latifa-b" className="text-accent hover:text-bone">
+          Latifa B.
+        </Link>{" "}
+        — monogramme, palette bordeaux & crème, direction pour une marque mode.
+      </>,
+      <>
+        <Link href="/cases/l-heritage-francais" className="text-accent hover:text-bone">
+          L&apos;Héritage Français
+        </Link>{" "}
+        — univers premium et déclinaisons print.
+      </>,
+      <>
+        Lancer aussi un site ?{" "}
+        <Link href="/creation-site-internet-mulhouse" className="text-accent hover:text-bone">
+          Création de site internet
+        </Link>
+        . Animation des réseaux :{" "}
+        <Link href="/community-manager-mulhouse" className="text-accent hover:text-bone">
+          community manager
+        </Link>
+        .
+      </>,
+    ],
+  },
+  {
+    h: "Zone d’intervention",
+    body: [
+      "Livraison des chartes et ateliers à Illzach ou en visio ; déclinaisons pour des marques situées dans tout le Grand Est.",
+      zoneCities,
+    ],
   },
 ];

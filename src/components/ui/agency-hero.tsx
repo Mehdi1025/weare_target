@@ -289,7 +289,9 @@ export function AgencyHero({
                   <span className="text-accent">●</span> On construit — <Ticker show={ready} />
                 </motion.p>
                 <h1 className="relative">
-                  <span className="sr-only">Agence marketing et communication à Mulhouse. Votre image, notre cible.</span>
+                  <span className="label mb-2 block text-bone/85 md:ml-[0.6vw]">
+                    Agence marketing à Mulhouse
+                  </span>
                   <HeroLogo show={ready} x={px} y={py} />
                 </h1>
               </motion.div>

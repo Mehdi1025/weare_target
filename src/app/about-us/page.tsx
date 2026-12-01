@@ -45,6 +45,10 @@ export default function AboutPage() {
         n="02"
         label="À propos"
         title="Nous sommes Target"
+        breadcrumbs={[
+          { name: "Accueil", href: "/" },
+          { name: "À propos", href: "/about-us" },
+        ]}
         intro="Une agence de communication et de marketing à service complet. Nous imaginons des marques et des expériences digitales pour les entreprises qui veulent se démarquer — et nous structurons les outils qui les font tourner."
       />
 

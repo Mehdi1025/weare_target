@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { legalNav, localSeoNav, mainNav, manifesto, site, socials } from "@/content/site";
-import { officeAddressLine } from "@/lib/site-config";
+import { mapsProfileUrl, officeAddressLine } from "@/lib/site-config";
 import { Marquee } from "@/components/ui/Marquee";
 import { ButtonLink } from "@/components/ui/Button";
 import { Logo, LogoMark } from "@/components/ui/Logo";
@@ -91,7 +91,18 @@ export function Footer() {
                   </a>
                 </li>
                 <li className="text-mute">{officeAddressLine()}</li>
+                <li className="text-mute">{site.contact.hours}</li>
                 <li className="text-mute">{site.contact.location}</li>
+                <li>
+                  <a
+                    href={mapsProfileUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-mute hover:text-accent"
+                  >
+                    Voir sur Google Maps
+                  </a>
+                </li>
               </ul>
             </div>
           </div>

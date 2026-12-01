@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Breadcrumb, type BreadcrumbItem } from "@/components/seo/Breadcrumb";
 import { legalNav } from "@/content/site";
 import { Index } from "@/components/ui/Section";
 import { cn } from "@/lib/utils";
@@ -21,8 +22,14 @@ export function LegalPage({
   path: string;
   sections: LegalSection[];
 }) {
+  const crumbs: BreadcrumbItem[] = [
+    { name: "Accueil", href: "/" },
+    { name: title, href: path },
+  ];
+
   return (
     <section className="shell pb-24 pt-36 md:pt-48">
+      <Breadcrumb items={crumbs} />
       <Index n={n}>Légal</Index>
       <SplitReveal as="h1" className="display-lg mt-8 max-w-[18ch]" text={title} />
       <p className="label mt-6">Dernière mise à jour : {updated}</p>

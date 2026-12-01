@@ -12,6 +12,7 @@ export const site = {
     phoneHref: `tel:${siteConfig.phoneE164}`,
     email: siteConfig.email,
     location: siteConfig.locationLabel,
+    hours: siteConfig.officeHoursLabel,
     booking: siteConfig.booking,
   },
   video: {
@@ -45,7 +46,7 @@ export type SocialIcon = "instagram" | "tiktok" | "linkedin" | "facebook" | "x" 
 export const socials: { label: string; href: string; icon: SocialIcon }[] = [
   { label: "Instagram", href: "https://www.instagram.com/wearetarget_agency", icon: "instagram" },
   { label: "TikTok", href: "https://www.tiktok.com/@wearetarget_agency", icon: "tiktok" },
-  { label: "LinkedIn", href: "https://fr.linkedin.com/in/adam-fisli-022931153", icon: "linkedin" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/we-are-target", icon: "linkedin" },
 ];
 
 /** Outils maîtrisés par l'équipe */

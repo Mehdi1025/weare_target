@@ -9,6 +9,7 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/Icons";
 import { ScrubText } from "@/components/dmc/Bits";
+import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { ContactCta } from "@/components/home/Sections";
 import { CaseCover } from "./CaseCover";
 import { CaseGallery } from "./CaseGallery";
@@ -25,6 +26,13 @@ export function CaseStudyPage({ item, index, next }: { item: CaseStudy; index: n
     <div style={{ "--tint": item.tint ?? "#ff3a24" } as CSSProperties}>
       {/* ── Ouverture ───────────────────────────────────────────── */}
       <section className="shell pb-14 pt-36 md:pt-44">
+        <Breadcrumb
+          items={[
+            { name: "Accueil", href: "/" },
+            { name: "Réalisations", href: "/cases" },
+            { name: item.client, href: `/cases/${item.slug}` },
+          ]}
+        />
         <Reveal className="flex flex-wrap items-center justify-between gap-4">
           <Link href="/cases" className="label inline-flex items-center gap-2 hover:text-bone">
             <ArrowRight className="h-3 w-3 rotate-180" /> Toutes les réalisations

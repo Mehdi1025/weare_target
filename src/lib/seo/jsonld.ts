@@ -9,10 +9,6 @@ import {
 export const ORG_ID = `${siteConfig.url}/#organization`;
 export const WEBSITE_ID = `${siteConfig.url}/#website`;
 
-function todoString(v: string): boolean {
-  return isTodo(v);
-}
-
 export function serializeJsonLd(data: Record<string, unknown>): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
@@ -22,31 +18,19 @@ export function jsonLdGraph(...nodes: Record<string, unknown>[]) {
 }
 
 function geoCoordinates() {
-  const lat = siteConfig.geo.latitude;
-  const lng = siteConfig.geo.longitude;
-  if (todoString(lat) || todoString(lng)) return undefined;
+  const { latitude, longitude } = siteConfig.geo;
+  if (typeof latitude !== "number" || typeof longitude !== "number") return undefined;
   return {
     "@type": "GeoCoordinates" as const,
-    latitude: lat,
-    longitude: lng,
+    latitude,
+    longitude,
   };
 }
 
-function openingHoursSpec() {
-  if (todoString(siteConfig.openingHours)) return undefined;
-  return siteConfig.openingHoursStructured;
-}
-
 export function organizationSchema() {
-  const sameAs = [
-    ...new Set([
-      ...filterSameAs(siteConfig.sameAs),
-      "https://www.instagram.com/wearetarget_agency",
-      "https://www.tiktok.com/@wearetarget_agency",
-    ]),
-  ];
-
+  const sameAs = [...new Set(filterSameAs(siteConfig.sameAs))];
   const geo = geoCoordinates();
+  const hasMap = isTodo(siteConfig.hasMap) ? undefined : siteConfig.hasMap;
 
   return {
     "@type": ["LocalBusiness", "ProfessionalService"],
@@ -62,9 +46,11 @@ export function organizationSchema() {
     telephone: siteConfig.phoneE164,
     address: postalAddressForSchema(),
     ...(geo ? { geo } : {}),
-    ...(openingHoursSpec() ? { openingHoursSpecification: openingHoursSpec() } : {}),
+    openingHours: [...siteConfig.openingHours],
+    openingHoursSpecification: siteConfig.openingHoursStructured,
+    priceRange: siteConfig.priceRange,
+    ...(hasMap ? { hasMap } : {}),
     areaServed: siteConfig.areaServed.map((name) => ({ "@type": "Place", name })),
-    ...(todoString(siteConfig.priceRange) ? {} : { priceRange: siteConfig.priceRange }),
     sameAs,
     founder: {
       "@type": "Person",

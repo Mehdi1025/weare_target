@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Index } from "@/components/ui/Section";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
 import { seoCopy } from "@/lib/seo/copy";
-import Link from "next/link";
+import { localSeoNav } from "@/lib/site-config";
 
 export const metadata: Metadata = buildMetadata({
   title: seoCopy.notFound.title,
@@ -25,13 +26,22 @@ export default function NotFound() {
         <ButtonLink href="/" className="self-start">
           Retour à l’accueil
         </ButtonLink>
+        <Link href="/about-us" className="label self-center text-mute hover:text-bone">
+          Services
+        </Link>
         <Link href="/contacts" className="label self-center text-mute hover:text-bone">
           Contact
         </Link>
-        <Link href="/agence-marketing-mulhouse" className="label self-center text-mute hover:text-bone">
-          Agence Mulhouse
-        </Link>
       </div>
+      <ul className="label mt-8 flex max-w-xl flex-wrap gap-x-4 gap-y-2 text-mute">
+        {localSeoNav.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="hover:text-bone">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

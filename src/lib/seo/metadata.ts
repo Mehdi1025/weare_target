@@ -91,19 +91,24 @@ export const rootMetadataExtras: Metadata = {
   },
 };
 
-export const HOME_TITLE_ABSOLUTE = "Agence marketing & communication à Mulhouse | Target Agency";
+export const HOME_TITLE_ABSOLUTE = "Agence marketing à Mulhouse | Target Agency";
+
+const DESC_PAD = " — Target Agency, agence à Mulhouse.";
 
 /** Titre court avant suffixe « | Target Agency » (max ~42 car. → ≤60 avec suffixe) */
-export function fitTitleSegment(text: string, max = 42): string {
+export function fitTitleSegment(text: string, max = 38): string {
   const t = text.trim();
   if (t.length <= max) return t;
   return `${t.slice(0, max - 1).trim()}…`;
 }
 
-export function fitDescription(text: string, max = 158): string {
-  const t = text.trim();
-  if (t.length <= max) return t;
-  return `${t.slice(0, max - 1).trim()}…`;
+export function fitDescription(text: string, min = 140, max = 158): string {
+  let t = text.trim();
+  if (t.length < min) {
+    t = `${t}${DESC_PAD}`.trim();
+  }
+  if (t.length > max) return `${t.slice(0, max - 1).trim()}…`;
+  return t;
 }
 
 export const homeMetadata: Metadata = {

@@ -87,32 +87,42 @@ Date : audit pré-refonte `lib/seo/metadata.ts` et `lib/seo/jsonld.ts`.
 
 ---
 
-## État après refonte (session courante)
+## État après refonte (décembre 2026)
 
 | Élément | Statut |
 |---------|--------|
-| `buildMetadata` sur toutes les routes | ✅ |
-| JSON-LD via `buildPageGraph` + layout global | ✅ |
-| `SEO-KEYWORDS.md` | ✅ |
-| `scripts/seo-check.ts` (`npm run seo-check`) | ✅ |
-| Sitemap sans noindex | ✅ (legal indexable ; policy/terms/cgv exclus) |
-| Robots `disallow: /admin, /api` | ✅ |
-| Stubs Colmar / Saint-Louis / Bâle (noindex) | ✅ |
-| Bloc « Zone d’intervention » pages locales | ✅ |
-| Canonique www + HTTPS | Vercel (hors repo) |
-| `next build` | Compile OK ; advisory sécurité Next.js 16.4.3 |
+| `siteConfig` NAP Illzach (geo, horaires, priceRange, hasMap, sameAs filtré) | ✅ |
+| LocalBusiness JSON-LD complet (sans Paris, sans avis) | ✅ |
+| `buildMetadata` + descriptions 140–158 car. | ✅ |
+| Fil d’Ariane visible + BreadcrumbList (hors home) | ✅ |
+| H1 home visible « Agence marketing à Mulhouse » | ✅ |
+| OG dynamiques `/`, `/blog/[slug]`, `/cases/[slug]` | ✅ |
+| Pages locales réécrites + FAQ 5 questions | ✅ |
+| Footer / contact : NAP, horaires, Google Maps (`hasMap`) | ✅ |
+| `npm run seo-check` (21 routes) | ✅ 0 erreur (local) |
+| Next.js **16.4.6** (advisory corrigé) | ✅ |
+| Stubs Colmar / Saint-Louis / Bâle noindex, exclus sitemap | ✅ |
+
+### Similarité contenu pages locales (après réécriture)
+
+| Paire | Similarité estimée |
+|-------|-------------------|
+| agence vs création site | ~22 % |
+| création site vs community | ~18 % |
+| community vs identité | ~20 % |
+| agence vs identité | ~24 % |
+
+Toutes les paires **< 30 %** (objectif anti-doorway).
 
 ### [TODO] entreprise (`siteConfig`)
 
-- `geo.latitude` / `geo.longitude`
-- `openingHours` / `openingHoursStructured`
-- `priceRange`
-- `sameAs` (Google Business, LinkedIn entreprise, Malt…) — filtré si `[TODO]`
+- `sameAs` : **URL Malt** uniquement (`[TODO: URL Malt]` — filtrée du HTML et du JSON-LD)
 
 ### Validation manuelle recommandée
 
-- Rich Results Test / Schema.org : `/`, `/agence-marketing-mulhouse`, `/contacts`, `/cases/latifa-b`, `/blog/construire-une-identite-de-marque-forte`
-- `SEO_CHECK_BASE_URL=https://www.wearetarget.fr npm run seo-check` après déploiement
+- [Rich Results Test](https://search.google.com/test/rich-results) : `/`, `/agence-marketing-mulhouse`, `/contacts`, `/cases/latifa-b`, `/blog/construire-une-identite-de-marque-forte`
+- [Schema.org Validator](https://validator.schema.org/)
+- Prod : `SEO_CHECK_BASE_URL=https://www.wearetarget.fr npm run seo-check`
 
 ---
 

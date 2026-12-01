@@ -37,14 +37,28 @@ type CheckResult = { url: string; errors: string[]; warnings: string[] };
 
 function titleFromHtml(html: string): string | null {
   const m = html.match(/<title[^>]*>([^<]*)<\/title>/i);
-  return m?.[1]?.trim() ?? null;
+  return m?.[1] ? decodeTitle(m[1].trim()) : null;
+}
+
+function decodeMeta(htmlEntity: string): string {
+  return htmlEntity
+    .replace(/&#x27;/gi, "'")
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
 }
 
 function metaDescription(html: string): string | null {
   const m = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i);
-  if (m) return m[1];
+  if (m) return decodeMeta(m[1]);
   const m2 = html.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
-  return m2?.[1]?.trim() ?? null;
+  return m2?.[1] ? decodeMeta(m2[1].trim()) : null;
+}
+
+function decodeTitle(raw: string): string {
+  return decodeMeta(raw);
 }
 
 function canonical(html: string): string | null {

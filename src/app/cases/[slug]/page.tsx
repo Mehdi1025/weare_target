@@ -17,12 +17,16 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const item = getCase(slug);
   if (!item) return {};
-  const description =
-    item.layout === "dripmycard" ? dmc.summary : item.story ? item.story[0].slice(0, 155).replace(/\s\S*$/, "…") : item.summary;
+  const descriptionRaw =
+    item.layout === "dripmycard"
+      ? dmc.summary
+      : item.story
+        ? `${item.summary} ${item.story[0]}`
+        : `${item.summary} Étude de cas par Target Agency, agence marketing à Mulhouse.`;
   const titleRaw = item.headline ? `${item.client} — ${item.headline}` : item.client;
   const meta = buildMetadata({
     title: fitTitleSegment(titleRaw),
-    description: fitDescription(description),
+    description: fitDescription(descriptionRaw),
     path: `/cases/${item.slug}`,
     type: "article",
   });

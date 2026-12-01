@@ -22,10 +22,34 @@ export const siteConfig = {
     region: "Grand Est",
     country: "FR",
   },
-  areaServed: ["Mulhouse", "Illzach", "Mulhouse Alsace Agglomération", "Haut-Rhin", "Alsace", "Grand Est", "France"],
+  geo: {
+    latitude: 47.766289,
+    longitude: 7.367649,
+  },
+  openingHours: ["Mo-Fr 08:00-18:00"] as const,
+  openingHoursStructured: [
+    {
+      "@type": "OpeningHoursSpecification" as const,
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "18:00",
+    },
+  ],
+  officeHoursLabel: "Du lundi au vendredi, 8h–18h",
+  priceRange: "À partir de 1 200 €",
+  hasMap: "https://share.google/xvSrXYPSogZhcQSiv",
+  areaServed: [
+    "Mulhouse",
+    "Illzach",
+    "Mulhouse Alsace Agglomération",
+    "Haut-Rhin",
+    "Alsace",
+    "Grand Est",
+    "France",
+  ],
   sameAs: [
-    "[TODO: URL fiche Google Business Profile]",
-    "[TODO: URL LinkedIn entreprise]",
+    "https://share.google/xvSrXYPSogZhcQSiv",
+    "https://www.linkedin.com/company/we-are-target",
     "https://www.instagram.com/wearetarget_agency",
     "[TODO: URL Malt]",
   ],
@@ -38,18 +62,6 @@ export const siteConfig = {
   parisRegisteredOffice: "50 avenue des Champs-Élysées, 75008 Paris",
   founder: { name: "Adam Fisli", role: "Fondateur" },
   booking: "https://calendar.app.google/zdGA6TjWZsBzguja9",
-  geo: {
-    latitude: "[TODO: latitude bureau Illzach]",
-    longitude: "[TODO: longitude bureau Illzach]",
-  },
-  openingHours: "[TODO: horaires d'ouverture bureau]",
-  openingHoursStructured: [] as {
-    "@type": "OpeningHoursSpecification";
-    dayOfWeek: string[];
-    opens: string;
-    closes: string;
-  }[],
-  priceRange: "[TODO: fourchette de prix, ex. €€]",
 } as const;
 
 export const localSeoNav = [
@@ -61,38 +73,26 @@ export const localSeoNav = [
 
 export function officeAddressLine(): string {
   const { street, postalCode, city } = siteConfig.address;
-  if (isTodo(street) || isTodo(postalCode)) {
-    return `Target Agency — Mulhouse (Haut-Rhin)`;
-  }
-  return `Target Agency — ${street}, ${postalCode} ${city}`;
+  return `${siteConfig.name} — ${street}, ${postalCode} ${city}`;
 }
 
 export function officeAddressShort(): string {
   const { street, postalCode, city } = siteConfig.address;
-  if (isTodo(street) || isTodo(postalCode)) {
-    return `Mulhouse (Haut-Rhin)`;
-  }
   return `${street}, ${postalCode} ${city}`;
 }
 
-export function googleMapsSearchUrl(): string {
-  const { street, postalCode, city } = siteConfig.address;
-  const q = isTodo(street)
-    ? `Target Agency ${city}`
-    : `${siteConfig.name} ${street} ${postalCode} ${city}`;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+/** Lien carte Google (fiche ou recherche de secours) */
+export function mapsProfileUrl(): string {
+  if (isTodo(siteConfig.hasMap)) {
+    const { street, postalCode, city } = siteConfig.address;
+    const q = `${siteConfig.name} ${street} ${postalCode} ${city}`;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  }
+  return siteConfig.hasMap;
 }
 
 export function postalAddressForSchema() {
   const { street, postalCode, city, region, country } = siteConfig.address;
-  if (isTodo(street) || isTodo(postalCode)) {
-    return {
-      "@type": "PostalAddress" as const,
-      addressLocality: city,
-      addressRegion: region,
-      addressCountry: country,
-    };
-  }
   return {
     "@type": "PostalAddress" as const,
     streetAddress: street,

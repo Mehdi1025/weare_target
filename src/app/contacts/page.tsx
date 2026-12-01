@@ -1,5 +1,6 @@
 import { site, socials } from "@/content/site";
-import { googleMapsSearchUrl, officeAddressShort } from "@/lib/site-config";
+import { mapsProfileUrl, officeAddressShort } from "@/lib/site-config";
+import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageGraph } from "@/lib/seo/jsonld";
 import { seoCopy } from "@/lib/seo/copy";
@@ -32,11 +33,17 @@ export default function ContactPage() {
     { k: "Téléphone", v: site.contact.phone, href: site.contact.phoneHref },
     { k: "Email", v: site.contact.email, href: `mailto:${site.contact.email}` },
     { k: "Bureau", v: officeAddressShort() },
+    { k: "Horaires", v: site.contact.hours },
     { k: "Zone", v: site.contact.location },
+  ];
+  const crumbs = [
+    { name: "Accueil", href: "/" },
+    { name: "Contact", href: "/contacts" },
   ];
   return (
     <section className="shell pb-24 pt-36 md:pt-48">
       <JsonLd data={ld} />
+      <Breadcrumb items={crumbs} />
       <Index n="14">Nous contacter</Index>
       <SplitReveal as="h1" by="char" className="display-xl mt-8" text={"Parlons de votre\nprojet"} accent />
 
@@ -62,7 +69,7 @@ export default function ContactPage() {
             ))}
           </dl>
           <p className="mt-4 text-sm text-mute">
-            <a href={googleMapsSearchUrl()} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+            <a href={mapsProfileUrl()} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
               Voir sur Google Maps
             </a>
           </p>

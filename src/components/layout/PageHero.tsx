@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Breadcrumb, type BreadcrumbItem } from "@/components/seo/Breadcrumb";
 import { Index } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
@@ -12,10 +13,12 @@ export function PageHero({
   accent = true,
   intro,
   className,
+  breadcrumbs,
   children,
 }: {
   n: string;
   label: string;
+  breadcrumbs?: BreadcrumbItem[];
   /** « \n » = retour à la ligne */
   title: string;
   accent?: boolean;
@@ -25,6 +28,7 @@ export function PageHero({
 }) {
   return (
     <section className={cn("shell pb-16 pt-36 md:pb-24 md:pt-48", className)}>
+      {breadcrumbs && <Breadcrumb items={breadcrumbs} />}
       <Reveal>
         <Index n={n}>{label}</Index>
       </Reveal>

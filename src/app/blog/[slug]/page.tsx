@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, getPost, posts, type Block } from "@/content/posts";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { blogPostingSchema, buildPageGraph } from "@/lib/seo/jsonld";
 import { buildMetadata, fitDescription, fitTitleSegment } from "@/lib/seo/metadata";
 import { ArrowRight } from "@/components/ui/Icons";
@@ -89,6 +90,13 @@ export default async function PostPage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <article>
         <header className="shell pb-16 pt-36 md:pt-48">
+          <Breadcrumb
+            items={[
+              { name: "Accueil", href: "/" },
+              { name: "Blog", href: "/blog" },
+              { name: post.title, href: `/blog/${post.slug}` },
+            ]}
+          />
           <Link href="/blog" className="label inline-flex items-center gap-2 hover:text-bone">
             <ArrowRight className="h-3 w-3 rotate-180" /> Tous les articles
           </Link>
