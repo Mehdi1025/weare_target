@@ -16,13 +16,13 @@ export const siteConfig = {
   phoneE164: "+33695183248",
   email: "hello@wearetarget.fr",
   address: {
-    street: "[TODO: adresse du bureau à Mulhouse]",
-    postalCode: "[TODO: code postal]",
-    city: "Mulhouse",
+    street: "Centre d'Affaires Ulysse, 9 avenue d'Italie",
+    postalCode: "68110",
+    city: "Illzach",
     region: "Grand Est",
     country: "FR",
   },
-  areaServed: ["Mulhouse", "Haut-Rhin", "Alsace", "Grand Est", "France"],
+  areaServed: ["Mulhouse", "Illzach", "Mulhouse Alsace Agglomération", "Haut-Rhin", "Alsace", "Grand Est", "France"],
   sameAs: [
     "[TODO: URL fiche Google Business Profile]",
     "[TODO: URL LinkedIn entreprise]",
@@ -33,7 +33,8 @@ export const siteConfig = {
   tagline: "Agence de Marketing digital & de communication",
   description:
     "Target Agency, agence marketing à Mulhouse : branding, sites web, réseaux sociaux et publicité pour les entreprises d'Alsace et de toute la France. Parlons de votre projet.",
-  locationLabel: "Basée à Mulhouse, on accompagne les entreprises d'Alsace et de toute la France.",
+  locationLabel:
+    "Basée à Illzach, aux portes de Mulhouse, on accompagne les entreprises d'Alsace et de toute la France.",
   parisRegisteredOffice: "50 avenue des Champs-Élysées, 75008 Paris",
   founder: { name: "Adam Fisli", role: "Fondateur" },
   booking: "https://calendar.app.google/zdGA6TjWZsBzguja9",
