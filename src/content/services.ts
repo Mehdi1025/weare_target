@@ -12,7 +12,7 @@ export const services: Service[] = [
     id: "001",
     slug: "branding",
     title: "Branding & Identité visuelle",
-    text: "Construisez une image forte que vos clients reconnaissent et retiennent. Nous créons une identité cohérente qui traduit votre vision, renforce votre crédibilité et vous différencie de vos concurrents.",
+    text: "Construisez une image forte que vos clients reconnaissent et retiennent. Nous créons une identité cohérente pour les commerces et PME de Mulhouse et du Haut-Rhin, qui traduit votre vision et vous différencie.",
     program: [
       "Logo & univers graphique",
       "Charte graphique complète",
@@ -25,7 +25,7 @@ export const services: Service[] = [
     id: "002",
     slug: "sites-web",
     title: "Création de sites web",
-    text: "Des expériences digitales modernes, rapides et intuitives, pensées pour convaincre dès le premier regard et transformer vos visiteurs en opportunités.",
+    text: "Des expériences digitales modernes, rapides et intuitives pour les entreprises d’Alsace : pensées pour convaincre dès le premier regard et transformer vos visiteurs en opportunités.",
     program: [
       "Conception UX/UI personnalisée",
       "Design moderne et responsive",

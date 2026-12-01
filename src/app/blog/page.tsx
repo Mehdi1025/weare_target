@@ -6,8 +6,9 @@ import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { ArrowUpRight } from "@/components/ui/Icons";
 
 export const metadata = pageMetadata({
-  title: "Articles",
-  description: "Conseils branding, stratégie digitale, réseaux sociaux et acquisition, par Target Agency.",
+  title: "Blog marketing & communication",
+  description:
+    "Conseils branding, social media et conversion par Target Agency, agence marketing à Mulhouse.",
   path: "/blog",
 });
 
@@ -18,7 +19,7 @@ export default function BlogPage() {
       <PageHero
         n="11"
         label="Analyses & ressources"
-        title="Articles récents"
+        title="Articles marketing & communication"
         intro="Conseils branding, stratégie digitale, réseaux sociaux — et les retours d’expérience de nos projets clients."
       />
       <section className="shell pb-24">

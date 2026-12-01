@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { AgencyHero } from "@/components/ui/agency-hero";
 import { FeaturedCase } from "@/components/home/FeaturedCase";
 import { Vision } from "@/components/home/Vision";
@@ -6,52 +5,18 @@ import { Services } from "@/components/home/Services";
 import { Approach, CasesPreview, ClientsBand, ContactCta, Faq, Pricing } from "@/components/home/Sections";
 import { Marquee } from "@/components/ui/Marquee";
 import { faq } from "@/content/faq";
-import { site, socials } from "@/content/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqPageSchema, jsonLdGraph } from "@/lib/schema";
+import { homeMetadata } from "@/lib/seo";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfessionalService",
-      "@id": `${site.url}/#agency`,
-      name: site.name,
-      legalName: site.legalName,
-      alternateName: [
-        "We Are Target",
-        "We are Target",
-        "WE ARE TARGET",
-        "Target Agency",
-        "wearetarget",
-        site.legalName,
-      ],
-      description: site.description,
-      url: site.url,
-      telephone: site.contact.phone,
-      email: site.contact.email,
-      areaServed: { "@type": "Country", name: "France" },
-      founder: { "@type": "Person", name: site.founder.name },
-      sameAs: socials.map((s) => s.href),
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: faq.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
-  ],
-};
+export const metadata = homeMetadata;
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  openGraph: { url: "/" },
-};
+const homeFaqLd = jsonLdGraph(faqPageSchema(faq));
 
 export default function HomePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={homeFaqLd} />
       <AgencyHero />
       <Vision />
       <Services />

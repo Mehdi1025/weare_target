@@ -1,5 +1,5 @@
 export type Block =
-  | { type: "p"; text: string }
+  | { type: "p"; text: string; internalLink?: { href: string; label: string } }
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "quote"; text: string };
@@ -65,6 +65,11 @@ export const posts: Post[] = [
         type: "p",
         text: "C’est la constance qui installe la confiance. Chaque point de contact — une signature mail, une story, une facture — doit raconter la même histoire. C’est exactement ce que nous livrons : une identité complète, prête à l’emploi.",
       },
+      {
+        type: "p",
+        text: "Pour un accompagnement branding à Mulhouse et dans le Haut-Rhin, consultez notre page ",
+        internalLink: { href: "/identite-visuelle-mulhouse", label: "identité visuelle à Mulhouse" },
+      },
     ],
   },
   {
@@ -107,6 +112,11 @@ export const posts: Post[] = [
       {
         type: "quote",
         text: "La régularité est la première stratégie. Sans elle, aucune autre ne peut fonctionner.",
+      },
+      {
+        type: "p",
+        text: "Vous préférez déléguer la gestion des réseaux ? Découvrez notre offre de ",
+        internalLink: { href: "/community-manager-mulhouse", label: "community manager à Mulhouse" },
       },
     ],
   },
@@ -153,6 +163,11 @@ export const posts: Post[] = [
       {
         type: "p",
         text: "C’est pour cela que nous travaillons l’image, le site et les outils ensemble : la conversion se joue à chaque étape, pas seulement dans la publicité.",
+      },
+      {
+        type: "p",
+        text: "Pour lancer un site orienté conversion dans le Sud Alsace, voir notre ",
+        internalLink: { href: "/creation-site-internet-mulhouse", label: "création de site internet à Mulhouse" },
       },
     ],
   },

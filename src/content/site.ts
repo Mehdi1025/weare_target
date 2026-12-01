@@ -1,26 +1,28 @@
+import { localSeoNav, siteConfig } from "@/lib/site-config";
+
 export const site = {
-  name: "Target Agency",
-  legalName: "We are Target SAS",
-  tagline: "Agence de Marketing digital & de communication",
-  description:
-    "Target Agency transforme les ambitions des entreprises en marques fortes : branding, sites web, réseaux sociaux, publicité et automatisation. 100 % à distance, partout en France.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.wearetarget.fr",
-  locale: "fr_FR",
+  name: siteConfig.name,
+  legalName: siteConfig.legalName,
+  tagline: siteConfig.tagline,
+  description: siteConfig.description,
+  url: siteConfig.url,
+  locale: siteConfig.locale,
   contact: {
-    phone: "+33 6 95 18 32 48",
-    phoneHref: "tel:+33695183248",
-    email: "hello@wearetarget.fr",
-    location: "France — 100 % à distance",
-    /** Prise de rendez-vous (appel découverte de 20 minutes) */
-    booking: "https://calendar.app.google/zdGA6TjWZsBzguja9",
+    phone: siteConfig.phone,
+    phoneHref: `tel:${siteConfig.phoneE164}`,
+    email: siteConfig.email,
+    location: siteConfig.locationLabel,
+    booking: siteConfig.booking,
   },
   video: {
     youtubeId: "QH5hihlXjmw",
     url: "https://www.youtube.com/watch?v=QH5hihlXjmw",
     duration: "1:42",
   },
-  founder: { name: "Adam Fisli", role: "Fondateur" },
+  founder: siteConfig.founder,
 } as const;
+
+export { localSeoNav };
 
 export const mainNav = [
   { label: "Accueil", href: "/" },

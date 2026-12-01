@@ -10,6 +10,8 @@ import { site } from "@/content/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/motion/Providers";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { jsonLdGraph, professionalServiceSchema, webSiteSchema } from "@/lib/schema";
 
 /** Police d'affichage maison DripMyCard (titres de l'étude de cas, minuscules uniquement) */
 const dmcDisplay = localFont({
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: `${site.name} | ${site.tagline}`,
-    template: `%s — ${site.name}`,
+    template: `%s | Target Agency Mulhouse`,
   },
   description: site.description,
   applicationName: site.name,
@@ -52,10 +54,13 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+const globalJsonLd = jsonLdGraph(professionalServiceSchema(), webSiteSchema());
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={dmcDisplay.variable} suppressHydrationWarning>
       <body className="grain min-h-dvh">
+        <JsonLd data={globalJsonLd} />
         {/* Hors arbre React head : évite l’hydratation + flash préloader (voir public/intro-boot.js) */}
         <Script src="/intro-boot.js" strategy="beforeInteractive" />
         <a

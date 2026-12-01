@@ -1,4 +1,7 @@
 import { site, socials } from "@/content/site";
+import { googleMapsSearchUrl, officeAddressShort } from "@/lib/site-config";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, jsonLdGraph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { Index } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,20 +12,28 @@ import { Social } from "@/components/ui/Icons";
 import { ContactForm } from "@/components/contact/ContactForm";
 
 export const metadata = pageMetadata({
-  title: "Nous contacter",
+  title: "Contact – Agence marketing Target à Mulhouse",
   description:
-    "Parlez-nous de votre projet : branding, site web, réseaux sociaux, publicité ou outils. Réponse sous 24 h.",
+    "Contactez Target Agency à Mulhouse : branding, site web, réseaux sociaux ou publicité. Réponse sous 24 h.",
   path: "/contacts",
 });
 
 export default function ContactPage() {
+  const ld = jsonLdGraph(
+    breadcrumbSchema([
+      { name: "Accueil", path: "/" },
+      { name: "Contact", path: "/contacts" },
+    ]),
+  );
   const rows = [
     { k: "Téléphone", v: site.contact.phone, href: site.contact.phoneHref },
     { k: "Email", v: site.contact.email, href: `mailto:${site.contact.email}` },
-    { k: "Localisation", v: site.contact.location },
+    { k: "Bureau", v: officeAddressShort() },
+    { k: "Zone", v: site.contact.location },
   ];
   return (
     <section className="shell pb-24 pt-36 md:pt-48">
+      <JsonLd data={ld} />
       <Index n="14">Nous contacter</Index>
       <SplitReveal as="h1" by="char" className="display-xl mt-8" text={"Parlons de votre\nprojet"} accent />
 
@@ -47,6 +58,11 @@ export default function ContactPage() {
               </div>
             ))}
           </dl>
+          <p className="mt-4 text-sm text-mute">
+            <a href={googleMapsSearchUrl()} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+              Voir sur Google Maps
+            </a>
+          </p>
           <Magnetic className="mt-8">
             <a
               href={site.contact.booking}

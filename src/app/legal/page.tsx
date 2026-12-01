@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { officeAddressShort, siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
 
@@ -16,7 +17,8 @@ export default function LegalNotice() {
           h: "Éditeur du site",
           p: [
             `Le site est édité par la société WE ARE TARGET, société par actions simplifiée (SAS) au capital de 1 000 €, exploitant l’enseigne ${site.name} (communication et marketing).`,
-            "Siège social : 50 avenue des Champs-Élysées, 75008 Paris. Activité et équipe basées à Mulhouse (Haut-Rhin).",
+            `Siège social : ${siteConfig.parisRegisteredOffice}.`,
+            `Bureau : ${officeAddressShort()}.`,
             "SIREN : 130 384 969 — SIRET (siège) : 130 384 969 00015 — TVA intracommunautaire : FR91 130 384 969.",
             `Contact : ${site.contact.email} — ${site.contact.phone}.`,
           ],

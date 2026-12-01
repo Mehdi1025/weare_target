@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { legalNav, mainNav, manifesto, site, socials } from "@/content/site";
+import { legalNav, localSeoNav, mainNav, manifesto, site, socials } from "@/content/site";
+import { officeAddressLine } from "@/lib/site-config";
 import { Marquee } from "@/components/ui/Marquee";
 import { ButtonLink } from "@/components/ui/Button";
 import { Logo, LogoMark } from "@/components/ui/Logo";
@@ -49,6 +50,13 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+                {localSeoNav.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="group inline-block text-sm text-bone/80 transition-colors hover:text-accent">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
             <div>
@@ -82,6 +90,7 @@ export function Footer() {
                     {site.contact.email}
                   </a>
                 </li>
+                <li className="text-mute">{officeAddressLine()}</li>
                 <li className="text-mute">{site.contact.location}</li>
               </ul>
             </div>

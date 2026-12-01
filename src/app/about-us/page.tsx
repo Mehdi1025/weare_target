@@ -2,6 +2,8 @@ import { manifesto, site, tools } from "@/content/site";
 import { Marquee } from "@/components/ui/Marquee";
 import { services } from "@/content/services";
 import { processSteps } from "@/content/process";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, jsonLdGraph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { Index } from "@/components/ui/Section";
@@ -13,9 +15,9 @@ import { fadeUpBlur, scaleIn } from "@/lib/motion";
 import { ContactCta } from "@/components/home/Sections";
 
 export const metadata = pageMetadata({
-  title: "À propos",
+  title: "À propos – Agence de communication à Mulhouse",
   description:
-    "Target Agency, agence de marketing digital et de communication 100 % à distance : notre vision, notre méthode, notre équipe.",
+    "Target Agency à Mulhouse : vision, méthode et équipe. Branding, web et social pour l'Alsace et la France.",
   path: "/about-us",
 });
 
@@ -23,12 +25,19 @@ const figures = [
   { v: "10+", l: "Clients accompagnés" },
   { v: "6", l: "Expertises intégrées" },
   { v: "24 h", l: "Délai de première réponse" },
-  { v: "100 %", l: "À distance, partout en France" },
+  { v: "FR", l: "Alsace & France entière" },
 ];
 
 export default function AboutPage() {
+  const ld = jsonLdGraph(
+    breadcrumbSchema([
+      { name: "Accueil", path: "/" },
+      { name: "À propos", path: "/about-us" },
+    ]),
+  );
   return (
     <>
+      <JsonLd data={ld} />
       <PageHero
         n="02"
         label="À propos"
@@ -64,8 +73,8 @@ export default function AboutPage() {
             campagnes, outils — avec un seul fil conducteur : des résultats concrets, pas des promesses.
           </p></Reveal>
           <p className="max-w-2xl text-lg leading-relaxed text-mute">
-            Target Agency est un pôle de {site.legalName}. Nous travaillons 100 % à distance, avec des
-            clients partout en France : moins de déplacements, plus de temps consacré à vos projets.
+            Target Agency est un pôle de {site.legalName}. Basée à Mulhouse, nous accompagnons les
+            entreprises d’Alsace et de toute la France : rendez-vous sur place ou en visio selon vos besoins.
           </p>
         </div>
       </section>

@@ -31,4 +31,16 @@ export const faq = [
     q: "Comment se passe la confidentialité de mon projet ?",
     a: "Tous nos projets sont couverts par un accord de confidentialité. Vos données et votre stratégie restent strictement entre nous.",
   },
+  {
+    q: "Où est située Target Agency ?",
+    a: "Notre équipe et notre activité sont basées à Mulhouse (Haut-Rhin). Nous accueillons les rendez-vous sur place dans l’agglomération ou en visioconférence, et accompagnons des clients partout en France.",
+  },
+  {
+    q: "Travaillez-vous avec des entreprises de Mulhouse et des environs ?",
+    a: "Oui. Nous travaillons avec des commerces, indépendants et associations de Mulhouse, Sausheim, Illzach, Wittenheim, Rixheim, Kingersheim, Riedisheim, Colmar, Saint-Louis et de la région. Parmi nos réalisations proches : Latifa B. (mode et identité visuelle) et Bz Family (site associatif à Bourtzwiller).",
+  },
+  {
+    q: "Combien coûte une agence marketing à Mulhouse ?",
+    a: "Pour les réseaux sociaux, nos abonnements mensuels démarrent à 299 € HT (plan Socle), 449 € HT (Rythme) et 699 € HT (Traction) — soit 358,80 €, 538,80 € et 838,80 € TTC. Branding, site web, publicité, print et outils sont chiffrés sur devis selon votre projet.",
+  },
 ];

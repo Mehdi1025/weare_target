@@ -2,7 +2,11 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata = pageMetadata({ title: "Politique de confidentialité", path: "/policy" });
+export const metadata = pageMetadata({
+  title: "Politique de confidentialité",
+  path: "/policy",
+  robots: { index: false, follow: true },
+});
 
 export default function Policy() {
   return (

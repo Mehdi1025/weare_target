@@ -2,7 +2,11 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata = pageMetadata({ title: "Conditions générales de vente", path: "/cgv" });
+export const metadata = pageMetadata({
+  title: "Conditions générales de vente",
+  path: "/cgv",
+  robots: { index: false, follow: true },
+});
 
 export default function Cgv() {
   return (

@@ -7,8 +7,9 @@ import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { ContactCta } from "@/components/home/Sections";
 
 export const metadata = pageMetadata({
-  title: "Réalisations",
-  description: "Branding, sites web, réseaux sociaux : une sélection de projets menés par Target Agency.",
+  title: "Réalisations – Agence marketing à Mulhouse",
+  description:
+    "Branding, sites web et social : réalisations Target Agency pour des marques d'Alsace et de France, depuis Mulhouse.",
   path: "/cases",
 });
 

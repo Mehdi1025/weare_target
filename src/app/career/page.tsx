@@ -8,8 +8,9 @@ import { Plus } from "@/components/ui/Icons";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 export const metadata = pageMetadata({
-  title: "Carrière",
-  description: "Rejoindre Target Agency : postes ouverts, alternance et candidatures spontanées. 100 % à distance.",
+  title: "Carrière – Rejoindre une agence marketing à Mulhouse",
+  description:
+    "Rejoindre Target Agency à Mulhouse : postes ouverts, alternance et candidatures spontanées.",
   path: "/career",
 });
 

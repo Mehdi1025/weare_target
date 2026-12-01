@@ -12,6 +12,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
+import Link from "next/link";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { ease } from "@/lib/motion";
@@ -270,7 +271,7 @@ export function AgencyHero({
               <span className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-accent align-middle" />
               France — <Clock />
               <br />
-              <span className="mt-1.5 inline-block">100 % à distance</span>
+              <span className="mt-1.5 inline-block">Basée à Mulhouse</span>
             </motion.p>
           </motion.div>
 
@@ -288,7 +289,7 @@ export function AgencyHero({
                   <span className="text-accent">●</span> On construit — <Ticker show={ready} />
                 </motion.p>
                 <h1 className="relative">
-                  <span className="sr-only">Target Agency — agence de marketing digital et de communication. Votre image, notre cible.</span>
+                  <span className="sr-only">Agence marketing et communication à Mulhouse. Votre image, notre cible.</span>
                   <HeroLogo show={ready} x={px} y={py} />
                 </h1>
               </motion.div>
@@ -311,8 +312,12 @@ export function AgencyHero({
                   transition={{ duration: 0.9, ease: ease.expo, delay: 1.15 }}
                   className="max-w-md text-sm leading-[1.35] text-bone/75 sm:text-base"
                 >
-                  Branding, sites web, réseaux sociaux, publicité et outils : nous transformons les ambitions des
-                  entreprises en marques fortes, qui créent la confiance et laissent une empreinte durable.
+                  Branding, sites web, réseaux sociaux, publicité et outils : à Mulhouse, nous accompagnons les
+                  entreprises d&apos;Alsace et de France en{" "}
+                  <Link href="/agence-marketing-mulhouse" className="text-bone hover:text-accent">
+                    agence marketing à Mulhouse
+                  </Link>{" "}
+                  : des marques fortes qui créent la confiance.
                 </motion.p>
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}

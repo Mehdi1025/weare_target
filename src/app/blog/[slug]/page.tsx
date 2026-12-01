@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, getPost, posts, type Block } from "@/content/posts";
-import { site } from "@/content/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { blogPostingSchema, breadcrumbSchema, jsonLdGraph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { ArrowRight } from "@/components/ui/Icons";
 import { SplitReveal } from "@/components/motion/SplitReveal";
@@ -43,8 +44,20 @@ function render(block: Block, i: number) {
           {block.text}
         </blockquote>
       );
-    default:
+    default: {
+      if (block.internalLink) {
+        return (
+          <p key={i}>
+            {block.text}
+            <Link href={block.internalLink.href} className="text-accent hover:text-bone">
+              {block.internalLink.label}
+            </Link>
+            .
+          </p>
+        );
+      }
       return <p key={i}>{block.text}</p>;
+    }
   }
 }
 
@@ -54,21 +67,18 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
 
   const others = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
-    datePublished: post.date,
-    inLanguage: "fr-FR",
-    author: { "@type": "Organization", name: site.name },
-    publisher: { "@type": "Organization", name: site.name },
-    mainEntityOfPage: `${site.url}/blog/${post.slug}`,
-  };
+  const jsonLd = jsonLdGraph(
+    breadcrumbSchema([
+      { name: "Accueil", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ]),
+    blogPostingSchema(post),
+  );
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <article>
         <header className="shell pb-16 pt-36 md:pt-48">
           <Link href="/blog" className="label inline-flex items-center gap-2 hover:text-bone">

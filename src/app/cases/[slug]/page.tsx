@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { cases, getCase } from "@/content/cases";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, creativeWorkSchema, jsonLdGraph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { DmcCaseStudy } from "@/components/dmc/DmcCaseStudy";
 import { CaseStudyPage } from "@/components/cases/CaseStudyPage";
@@ -38,6 +40,31 @@ export default async function CasePage({ params }: Props) {
   const idx = cases.findIndex((c) => c.slug === item.slug);
   const next = cases[(idx + 1) % cases.length];
 
-  if (item.layout === "dripmycard") return <DmcCaseStudy next={next} />;
-  return <CaseStudyPage item={item} index={idx} next={next} />;
+  const ld = jsonLdGraph(
+    breadcrumbSchema([
+      { name: "Accueil", path: "/" },
+      { name: "Réalisations", path: "/cases" },
+      { name: item.client, path: `/cases/${item.slug}` },
+    ]),
+    creativeWorkSchema({
+      client: item.client,
+      summary: item.summary,
+      slug: item.slug,
+      image: item.hero ?? item.image,
+    }),
+  );
+
+  if (item.layout === "dripmycard")
+    return (
+      <>
+        <JsonLd data={ld} />
+        <DmcCaseStudy next={next} />
+      </>
+    );
+  return (
+    <>
+      <JsonLd data={ld} />
+      <CaseStudyPage item={item} index={idx} next={next} />
+    </>
+  );
 }

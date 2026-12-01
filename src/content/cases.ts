@@ -32,6 +32,8 @@ export type CaseStudy = {
   featured?: boolean;
   layout?: "dripmycard";
   tags?: string[];
+  /** Témoignage client (affiché uniquement si renseigné) */
+  testimonial?: string;
 };
 
 const img = (slug: string, file: string, w: number, h: number, alt: string): Img => ({
@@ -130,15 +132,21 @@ export const cases: CaseStudy[] = [
     year: "2025",
     sector: "Mode",
     services: ["Identité visuelle", "Direction artistique"],
-    summary: "Identité visuelle & direction artistique.",
+    summary: "Identité visuelle & direction artistique pour une boutique de mode à Mulhouse.",
     headline: "Identité visuelle et direction artistique d’une marque de mode",
     tint: "#B0445E",
     story: [
-      "Dans la mode, une marque se reconnaît avant même d’être lue. Latifa B. voulait une identité élégante, chaleureuse et immédiatement mémorable, à l’image de sa signature : « Best clothing for you ».",
+      "Dans la mode, une marque se reconnaît avant même d’être lue. Latifa B., boutique à Mulhouse et Sausheim, voulait une identité élégante, chaleureuse et immédiatement mémorable, à l’image de sa signature : « Best clothing for you ».",
       "Nous avons dessiné son monogramme LB, puis bâti une charte autour d’une palette bordeaux profond et crème, associée à des typographies raffinées. La direction artistique cadre toute sa communication : ambiances de satin et de velours, compositions et ton visuel.",
       "Enseigne, cartes de visite, étiquettes, sac : les déclinaisons montrent comment l’univers s’applique avec cohérence sur tous les supports de la marque.",
     ],
-    image: img("latifa-b", "cover.png", 1440, 1080, "Monogramme LB de Latifa B. sur fond sombre"),
+    image: img(
+      "latifa-b",
+      "cover.png",
+      1440,
+      1080,
+      "Identité visuelle de Latifa B., boutique à Mulhouse, réalisée par Target Agency",
+    ),
     gallery: [
       { ...img("latifa-b", "enseigne.jpg", 2000, 3438, "Enseigne et cartes de visite Latifa B. sur satin crème"), span: "half" },
       { ...img("latifa-b", "cartes.jpg", 2000, 3438, "Cartes de visite bordeaux Latifa B. et étiquette"), span: "half" },
@@ -172,12 +180,12 @@ export const cases: CaseStudy[] = [
     year: "2026",
     sector: "Association",
     services: ["Site web", "Gestion interne"],
-    summary: "Site web associatif.",
+    summary: "Site web associatif pour une association de Bourtzwiller (Mulhouse).",
     headline: "Un site associatif et un outil de gestion interne",
     url: "https://bz-family-ten.vercel.app",
     tint: "#F29A2E",
     story: [
-      "Bz Family est une association de quartier qui réunit habitants, bénévoles et partenaires autour de trois choses simples : nourrir, accompagner, rassembler. Pour continuer à grandir, elle avait besoin d’un site qui parle au public et d’un outil qui simplifie le quotidien de l’équipe.",
+      "Bz Family est une association de Bourtzwiller, dans l’agglomération mulhousienne, qui réunit habitants, bénévoles et partenaires autour de trois choses simples : nourrir, accompagner, rassembler. Pour continuer à grandir, elle avait besoin d’un site qui parle au public et d’un outil qui simplifie le quotidien de l’équipe.",
       "Nous avons développé un site associatif complet : présentation des actions, appels à faire un don ou à devenir bénévole, et des fonctionnalités de gestion interne pour faciliter l’organisation.",
       "Le résultat est un outil simple à utiliser, qui allège l’administratif et laisse plus de place à la vie de l’association.",
     ],
