@@ -1,21 +1,33 @@
 import { featuredCase, otherCases } from "@/content/cases";
 import { FeaturedCaseCard } from "@/components/cases/FeaturedCaseCard";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageGraph } from "@/lib/seo/jsonld";
+import { seoCopy } from "@/lib/seo/copy";
+import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/layout/PageHero";
 import { CaseCard } from "@/components/cases/CaseCard";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { ContactCta } from "@/components/home/Sections";
 
-export const metadata = pageMetadata({
-  title: "Réalisations – Agence marketing à Mulhouse",
-  description:
-    "Branding, sites web et social : réalisations Target Agency pour des marques d'Alsace et de France, depuis Mulhouse.",
+export const metadata = buildMetadata({
+  title: seoCopy.cases.title,
+  description: fitDescription(seoCopy.cases.description),
   path: "/cases",
 });
 
 export default function CasesPage() {
+  const ld = buildPageGraph({
+    path: "/cases",
+    pageName: seoCopy.cases.title,
+    pageDescription: seoCopy.cases.description,
+    breadcrumbs: [
+      { name: "Accueil", path: "/" },
+      { name: "Réalisations", path: "/cases" },
+    ],
+  });
   return (
     <>
+      <JsonLd data={ld} />
       <PageHero
         n="04"
         label="Réalisations"

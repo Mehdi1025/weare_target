@@ -1,32 +1,40 @@
 import { LocalSeoPage } from "@/components/seo/LocalSeoPage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { identiteFaq, identiteVisuelleSections } from "@/content/local-seo";
-import { breadcrumbSchema, faqPageSchema, jsonLdGraph, localServiceSchema } from "@/lib/schema";
-import { pageMetadata } from "@/lib/seo";
+import { buildPageGraph, faqPageSchema, serviceSchema } from "@/lib/seo/jsonld";
+import { seoCopy } from "@/lib/seo/copy";
+import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
 
-export const metadata = pageMetadata({
-  title: "Identité visuelle Mulhouse",
-  description:
-    "Identité visuelle et branding à Mulhouse : logo, charte graphique et supports pour marques et commerces du Haut-Rhin.",
-  path: "/identite-visuelle-mulhouse",
+const path = "/identite-visuelle-mulhouse";
+
+export const metadata = buildMetadata({
+  title: seoCopy.identite.title,
+  description: fitDescription(seoCopy.identite.description),
+  path,
 });
 
 export default function IdentiteVisuelleMulhousePage() {
-  const ld = jsonLdGraph(
-    breadcrumbSchema([
+  const ld = buildPageGraph({
+    path,
+    pageName: seoCopy.identite.h1,
+    pageDescription: seoCopy.identite.description,
+    breadcrumbs: [
       { name: "Accueil", path: "/" },
-      { name: "Identité visuelle Mulhouse", path: "/identite-visuelle-mulhouse" },
-    ]),
-    localServiceSchema("Identité visuelle", "/identite-visuelle-mulhouse"),
-    faqPageSchema(identiteFaq),
-  );
+      { name: "Identité visuelle", path },
+    ],
+    extra: [serviceSchema("Identité visuelle", path), faqPageSchema(identiteFaq)],
+  });
   return (
     <>
       <JsonLd data={ld} />
       <LocalSeoPage
         indexN="M4"
         indexLabel="Branding"
-        h1="Identité visuelle à Mulhouse"
+        h1={seoCopy.identite.h1}
+        breadcrumbs={[
+          { name: "Accueil", href: "/" },
+          { name: "Identité visuelle Mulhouse", href: path },
+        ]}
         sections={identiteVisuelleSections}
         faq={identiteFaq}
       />

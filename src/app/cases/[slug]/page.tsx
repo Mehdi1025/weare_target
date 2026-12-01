@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import { cases, getCase } from "@/content/cases";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbSchema, creativeWorkSchema, jsonLdGraph } from "@/lib/schema";
-import { pageMetadata } from "@/lib/seo";
+import { buildPageGraph, creativeWorkSchema } from "@/lib/seo/jsonld";
+import { buildMetadata, fitDescription, fitTitleSegment } from "@/lib/seo/metadata";
 import { DmcCaseStudy } from "@/components/dmc/DmcCaseStudy";
 import { CaseStudyPage } from "@/components/cases/CaseStudyPage";
 import { dmc } from "@/content/case-studies/dripmycard";
@@ -19,10 +19,12 @@ export async function generateMetadata({ params }: Props) {
   if (!item) return {};
   const description =
     item.layout === "dripmycard" ? dmc.summary : item.story ? item.story[0].slice(0, 155).replace(/\s\S*$/, "…") : item.summary;
-  const meta = pageMetadata({
-    title: item.headline ? `${item.client} — ${item.headline}` : item.client,
-    description,
+  const titleRaw = item.headline ? `${item.client} — ${item.headline}` : item.client;
+  const meta = buildMetadata({
+    title: fitTitleSegment(titleRaw),
+    description: fitDescription(description),
     path: `/cases/${item.slug}`,
+    type: "article",
   });
   const og = item.hero ?? item.image;
   if (og && meta.openGraph) {
@@ -40,19 +42,26 @@ export default async function CasePage({ params }: Props) {
   const idx = cases.findIndex((c) => c.slug === item.slug);
   const next = cases[(idx + 1) % cases.length];
 
-  const ld = jsonLdGraph(
-    breadcrumbSchema([
+  const pageDescription =
+    item.layout === "dripmycard" ? dmc.summary : item.summary;
+  const ld = buildPageGraph({
+    path: `/cases/${item.slug}`,
+    pageName: item.client,
+    pageDescription,
+    breadcrumbs: [
       { name: "Accueil", path: "/" },
       { name: "Réalisations", path: "/cases" },
       { name: item.client, path: `/cases/${item.slug}` },
-    ]),
-    creativeWorkSchema({
-      client: item.client,
-      summary: item.summary,
-      slug: item.slug,
-      image: item.hero ?? item.image,
-    }),
-  );
+    ],
+    extra: [
+      creativeWorkSchema({
+        client: item.client,
+        summary: item.summary,
+        slug: item.slug,
+        image: item.hero ?? item.image,
+      }),
+    ],
+  });
 
   if (item.layout === "dripmycard")
     return (

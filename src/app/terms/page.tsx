@@ -1,11 +1,13 @@
 import { site } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
+import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
+import { seoCopy } from "@/lib/seo/copy";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata = pageMetadata({
-  title: "Conditions d’utilisation",
+export const metadata = buildMetadata({
+  title: seoCopy.terms.title,
+  description: fitDescription(seoCopy.terms.description),
   path: "/terms",
-  robots: { index: false, follow: true },
+  noindex: true,
 });
 
 export default function Terms() {

@@ -38,6 +38,18 @@ export const siteConfig = {
   parisRegisteredOffice: "50 avenue des Champs-Élysées, 75008 Paris",
   founder: { name: "Adam Fisli", role: "Fondateur" },
   booking: "https://calendar.app.google/zdGA6TjWZsBzguja9",
+  geo: {
+    latitude: "[TODO: latitude bureau Illzach]",
+    longitude: "[TODO: longitude bureau Illzach]",
+  },
+  openingHours: "[TODO: horaires d'ouverture bureau]",
+  openingHoursStructured: [] as {
+    "@type": "OpeningHoursSpecification";
+    dayOfWeek: string[];
+    opens: string;
+    closes: string;
+  }[],
+  priceRange: "[TODO: fourchette de prix, ex. €€]",
 } as const;
 
 export const localSeoNav = [

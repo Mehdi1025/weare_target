@@ -6,12 +6,13 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-import { site } from "@/content/site";
+import { siteConfig } from "@/lib/site-config";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/motion/Providers";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { jsonLdGraph, professionalServiceSchema, webSiteSchema } from "@/lib/schema";
+import { globalLayoutGraph } from "@/lib/seo/jsonld";
+import { HOME_TITLE_ABSOLUTE, rootMetadataExtras } from "@/lib/seo/metadata";
 
 /** Police d'affichage maison DripMyCard (titres de l'étude de cas, minuscules uniquement) */
 const dmcDisplay = localFont({
@@ -22,31 +23,22 @@ const dmcDisplay = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${site.name} | ${site.tagline}`,
-    template: `%s | Target Agency Mulhouse`,
+    default: HOME_TITLE_ABSOLUTE,
+    template: `%s | Target Agency`,
   },
-  description: site.description,
-  applicationName: site.name,
+  description: siteConfig.description,
+  ...rootMetadataExtras,
   openGraph: {
     type: "website",
-    locale: site.locale,
-    siteName: site.name,
-    title: `${site.name} | ${site.tagline}`,
-    description: site.description,
-    images: [{ url: "/brand/og.jpg", width: 1200, height: 630, alt: site.name }],
+    locale: siteConfig.locale,
+    siteName: siteConfig.name,
+    title: HOME_TITLE_ABSOLUTE,
+    description: siteConfig.description,
+    images: [{ url: "/brand/og.jpg", width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: { card: "summary_large_image", images: ["/brand/og.jpg"] },
-  icons: {
-    icon: [
-      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-      { url: "/brand/logo-mark.svg", type: "image/svg+xml" },
-    ],
-    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
-    shortcut: "/favicon-48.png",
-  },
 };
 
 export const viewport: Viewport = {
@@ -54,7 +46,7 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-const globalJsonLd = jsonLdGraph(professionalServiceSchema(), webSiteSchema());
+const globalJsonLd = globalLayoutGraph();
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

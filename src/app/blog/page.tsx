@@ -1,21 +1,33 @@
 import Link from "next/link";
 import { formatDate, posts } from "@/content/posts";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageGraph } from "@/lib/seo/jsonld";
+import { seoCopy } from "@/lib/seo/copy";
+import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/layout/PageHero";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { ArrowUpRight } from "@/components/ui/Icons";
 
-export const metadata = pageMetadata({
-  title: "Blog marketing & communication",
-  description:
-    "Conseils branding, social media et conversion par Target Agency, agence marketing à Mulhouse.",
+export const metadata = buildMetadata({
+  title: seoCopy.blog.title,
+  description: fitDescription(seoCopy.blog.description),
   path: "/blog",
 });
 
 export default function BlogPage() {
   const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+  const ld = buildPageGraph({
+    path: "/blog",
+    pageName: seoCopy.blog.title,
+    pageDescription: seoCopy.blog.description,
+    breadcrumbs: [
+      { name: "Accueil", path: "/" },
+      { name: "Blog", path: "/blog" },
+    ],
+  });
   return (
     <>
+      <JsonLd data={ld} />
       <PageHero
         n="11"
         label="Analyses & ressources"

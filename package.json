@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "seo-check": "npx --yes tsx scripts/seo-check.ts",
     "images": "node scripts/fetch-portfolio-images.mjs"
   },
   "dependencies": {

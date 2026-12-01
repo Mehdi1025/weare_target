@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, getPost, posts, type Block } from "@/content/posts";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { blogPostingSchema, breadcrumbSchema, jsonLdGraph } from "@/lib/schema";
-import { pageMetadata } from "@/lib/seo";
+import { blogPostingSchema, buildPageGraph } from "@/lib/seo/jsonld";
+import { buildMetadata, fitDescription, fitTitleSegment } from "@/lib/seo/metadata";
 import { ArrowRight } from "@/components/ui/Icons";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Reveal } from "@/components/ui/Reveal";
@@ -20,7 +20,12 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return pageMetadata({ title: post.title, description: post.excerpt, path: `/blog/${post.slug}` });
+  return buildMetadata({
+    title: fitTitleSegment(post.title),
+    description: fitDescription(post.excerpt),
+    path: `/blog/${post.slug}`,
+    type: "article",
+  });
 }
 
 function render(block: Block, i: number) {
@@ -67,14 +72,17 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
 
   const others = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
-  const jsonLd = jsonLdGraph(
-    breadcrumbSchema([
+  const jsonLd = buildPageGraph({
+    path: `/blog/${post.slug}`,
+    pageName: post.title,
+    pageDescription: post.excerpt,
+    breadcrumbs: [
       { name: "Accueil", path: "/" },
       { name: "Blog", path: "/blog" },
       { name: post.title, path: `/blog/${post.slug}` },
-    ]),
-    blogPostingSchema(post),
-  );
+    ],
+    extra: [blogPostingSchema(post)],
+  });
 
   return (
     <>

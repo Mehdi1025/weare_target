@@ -3,8 +3,9 @@ import { Marquee } from "@/components/ui/Marquee";
 import { services } from "@/content/services";
 import { processSteps } from "@/content/process";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbSchema, jsonLdGraph } from "@/lib/schema";
-import { pageMetadata } from "@/lib/seo";
+import { buildPageGraph } from "@/lib/seo/jsonld";
+import { seoCopy } from "@/lib/seo/copy";
+import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/layout/PageHero";
 import { Index } from "@/components/ui/Section";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
@@ -14,10 +15,9 @@ import { Parallax } from "@/components/motion/Parallax";
 import { fadeUpBlur, scaleIn } from "@/lib/motion";
 import { ContactCta } from "@/components/home/Sections";
 
-export const metadata = pageMetadata({
-  title: "À propos – Agence de communication à Mulhouse",
-  description:
-    "Target Agency à Mulhouse : vision, méthode et équipe. Branding, web et social pour l'Alsace et la France.",
+export const metadata = buildMetadata({
+  title: seoCopy.about.title,
+  description: fitDescription(seoCopy.about.description),
   path: "/about-us",
 });
 
@@ -29,12 +29,15 @@ const figures = [
 ];
 
 export default function AboutPage() {
-  const ld = jsonLdGraph(
-    breadcrumbSchema([
+  const ld = buildPageGraph({
+    path: "/about-us",
+    pageName: seoCopy.about.title,
+    pageDescription: seoCopy.about.description,
+    breadcrumbs: [
       { name: "Accueil", path: "/" },
       { name: "À propos", path: "/about-us" },
-    ]),
-  );
+    ],
+  });
   return (
     <>
       <JsonLd data={ld} />

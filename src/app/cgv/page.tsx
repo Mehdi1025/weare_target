@@ -1,11 +1,13 @@
 import { site } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
+import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
+import { seoCopy } from "@/lib/seo/copy";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata = pageMetadata({
-  title: "Conditions générales de vente",
+export const metadata = buildMetadata({
+  title: seoCopy.cgv.title,
+  description: fitDescription(seoCopy.cgv.description),
   path: "/cgv",
-  robots: { index: false, follow: true },
+  noindex: true,
 });
 
 export default function Cgv() {

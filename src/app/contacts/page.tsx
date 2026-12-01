@@ -1,8 +1,9 @@
 import { site, socials } from "@/content/site";
 import { googleMapsSearchUrl, officeAddressShort } from "@/lib/site-config";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbSchema, jsonLdGraph } from "@/lib/schema";
-import { pageMetadata } from "@/lib/seo";
+import { buildPageGraph } from "@/lib/seo/jsonld";
+import { seoCopy } from "@/lib/seo/copy";
+import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
 import { Index } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
@@ -11,20 +12,22 @@ import { fadeUpBlur } from "@/lib/motion";
 import { Social } from "@/components/ui/Icons";
 import { ContactForm } from "@/components/contact/ContactForm";
 
-export const metadata = pageMetadata({
-  title: "Contact – Agence marketing Target à Mulhouse",
-  description:
-    "Contactez Target Agency à Mulhouse : branding, site web, réseaux sociaux ou publicité. Réponse sous 24 h.",
+export const metadata = buildMetadata({
+  title: seoCopy.contacts.title,
+  description: fitDescription(seoCopy.contacts.description),
   path: "/contacts",
 });
 
 export default function ContactPage() {
-  const ld = jsonLdGraph(
-    breadcrumbSchema([
+  const ld = buildPageGraph({
+    path: "/contacts",
+    pageName: seoCopy.contacts.title,
+    pageDescription: seoCopy.contacts.description,
+    breadcrumbs: [
       { name: "Accueil", path: "/" },
       { name: "Contact", path: "/contacts" },
-    ]),
-  );
+    ],
+  });
   const rows = [
     { k: "Téléphone", v: site.contact.phone, href: site.contact.phoneHref },
     { k: "Email", v: site.contact.email, href: `mailto:${site.contact.email}` },

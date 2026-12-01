@@ -6,17 +6,23 @@ import { Approach, CasesPreview, ClientsBand, ContactCta, Faq, Pricing } from "@
 import { Marquee } from "@/components/ui/Marquee";
 import { faq } from "@/content/faq";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { faqPageSchema, jsonLdGraph } from "@/lib/schema";
-import { homeMetadata } from "@/lib/seo";
+import { buildPageGraph, faqPageSchema } from "@/lib/seo/jsonld";
+import { seoCopy } from "@/lib/seo/copy";
+import { homeMetadata, HOME_TITLE_ABSOLUTE } from "@/lib/seo/metadata";
 
 export const metadata = homeMetadata;
 
-const homeFaqLd = jsonLdGraph(faqPageSchema(faq));
+const homeLd = buildPageGraph({
+  path: "/",
+  pageName: HOME_TITLE_ABSOLUTE,
+  pageDescription: seoCopy.home.description,
+  extra: [faqPageSchema(faq)],
+});
 
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={homeFaqLd} />
+      <JsonLd data={homeLd} />
       <AgencyHero />
       <Vision />
       <Services />

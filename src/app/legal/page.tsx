@@ -1,9 +1,14 @@
 import { site } from "@/content/site";
 import { officeAddressShort, siteConfig } from "@/lib/site-config";
-import { pageMetadata } from "@/lib/seo";
+import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
+import { seoCopy } from "@/lib/seo/copy";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata = pageMetadata({ title: "Mentions légales", path: "/legal" });
+export const metadata = buildMetadata({
+  title: seoCopy.legal.title,
+  description: fitDescription(seoCopy.legal.description),
+  path: "/legal",
+});
 
 export default function LegalNotice() {
   return (

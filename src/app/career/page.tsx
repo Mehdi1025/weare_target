@@ -1,16 +1,16 @@
 import { jobs } from "@/content/jobs";
 import { site } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
+import { seoCopy } from "@/lib/seo/copy";
+import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/layout/PageHero";
 import { Index } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
 import { Plus } from "@/components/ui/Icons";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 
-export const metadata = pageMetadata({
-  title: "Carrière – Rejoindre une agence marketing à Mulhouse",
-  description:
-    "Rejoindre Target Agency à Mulhouse : postes ouverts, alternance et candidatures spontanées.",
+export const metadata = buildMetadata({
+  title: seoCopy.career.title,
+  description: fitDescription(seoCopy.career.description),
   path: "/career",
 });
 

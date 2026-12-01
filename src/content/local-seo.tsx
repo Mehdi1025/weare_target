@@ -1,6 +1,15 @@
 import Link from "next/link";
 import type { LocalSection } from "@/components/seo/LocalSeoPage";
 
+/** Bloc zone d’intervention (NAP Illzach / Mulhouse) — réutilisé sur les pages locales */
+export const localZoneSection: LocalSection = {
+  h: "Zone d’intervention",
+  body: [
+    "Depuis notre bureau à Illzach, nous accompagnons les entreprises de l’agglomération mulhousienne et du Haut-Rhin — en présentiel ou à distance.",
+    "Mulhouse, Illzach, Riedisheim, Rixheim, Kingersheim, Wittenheim, Saint-Louis, Colmar, Bâle (Suisse), et l’ensemble de la France lorsque le projet s’y prête.",
+  ],
+};
+
 export const agenceMarketingMulhouseFaq = [
   {
     q: "Pourquoi choisir une agence marketing à Mulhouse plutôt qu’à Paris ?",
@@ -84,11 +93,17 @@ export const agenceMarketingMulhouseSections: LocalSection[] = [
       </>,
     ],
   },
+  localZoneSection,
   {
-    h: "Zones d’intervention",
+    h: "Nous contacter",
     body: [
-      "Basée à Mulhouse, nous intervenons dans le Haut-Rhin et l’Alsace : Sausheim, Illzach, Wittenheim, Rixheim, Kingersheim, Riedisheim, Saint-Louis, Colmar, et au-delà sur toute la France en visio ou sur rendez-vous.",
-      "Un projet à lancer ? Écrivez-nous via la page contact — nous revenons vers vous sous 24 h avec une première orientation.",
+      <>
+        Un projet à lancer ?{" "}
+        <Link href="/contacts" className="text-accent hover:text-bone">
+          Parlons-en
+        </Link>{" "}
+        — réponse sous 24 h.
+      </>,
     ],
   },
 ];
@@ -135,6 +150,26 @@ export const creationSiteSections: LocalSection[] = [
       </>,
     ],
   },
+  localZoneSection,
+  {
+    h: "Autres pages locales",
+    body: [
+      <>
+        <Link href="/identite-visuelle-mulhouse" className="text-accent hover:text-bone">
+          Identité visuelle
+        </Link>
+        ,{" "}
+        <Link href="/community-manager-mulhouse" className="text-accent hover:text-bone">
+          community manager
+        </Link>{" "}
+        et{" "}
+        <Link href="/contacts" className="text-accent hover:text-bone">
+          contact
+        </Link>
+        .
+      </>,
+    ],
+  },
 ];
 
 export const communityManagerSections: LocalSection[] = [
@@ -170,6 +205,26 @@ export const communityManagerSections: LocalSection[] = [
       </>,
     ],
   },
+  localZoneSection,
+  {
+    h: "Voir aussi",
+    body: [
+      <>
+        <Link href="/creation-site-internet-mulhouse" className="text-accent hover:text-bone">
+          Création de site
+        </Link>
+        ,{" "}
+        <Link href="/identite-visuelle-mulhouse" className="text-accent hover:text-bone">
+          identité visuelle
+        </Link>
+        ,{" "}
+        <Link href="/cases" className="text-accent hover:text-bone">
+          réalisations
+        </Link>
+        .
+      </>,
+    ],
+  },
 ];
 
 export const identiteVisuelleSections: LocalSection[] = [
@@ -198,6 +253,26 @@ export const identiteVisuelleSections: LocalSection[] = [
         Page pilier :{" "}
         <Link href="/agence-marketing-mulhouse" className="text-accent hover:text-bone">
           agence marketing Mulhouse
+        </Link>
+        .
+      </>,
+    ],
+  },
+  localZoneSection,
+  {
+    h: "Aller plus loin",
+    body: [
+      <>
+        <Link href="/community-manager-mulhouse" className="text-accent hover:text-bone">
+          Community manager
+        </Link>
+        ,{" "}
+        <Link href="/creation-site-internet-mulhouse" className="text-accent hover:text-bone">
+          création de site
+        </Link>
+        ,{" "}
+        <Link href="/contacts" className="text-accent hover:text-bone">
+          devis gratuit
         </Link>
         .
       </>,

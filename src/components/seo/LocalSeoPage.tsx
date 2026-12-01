@@ -15,18 +15,36 @@ export function LocalSeoPage({
   indexN,
   indexLabel,
   h1,
+  breadcrumbs,
   sections,
   faq,
 }: {
   indexN: string;
   indexLabel: string;
   h1: string;
+  breadcrumbs?: { name: string; href: string }[];
   sections: LocalSection[];
   faq?: { q: string; a: string }[];
 }) {
   return (
     <>
       <section className="shell pb-16 pt-36 md:pt-48">
+        {breadcrumbs && (
+          <nav aria-label="Fil d'Ariane" className="label mb-6 flex flex-wrap gap-x-2 gap-y-1 text-mute">
+            {breadcrumbs.map((b, i) => (
+              <span key={b.href} className="inline-flex items-center gap-2">
+                {i > 0 && <span aria-hidden>/</span>}
+                {i < breadcrumbs.length - 1 ? (
+                  <Link href={b.href} className="hover:text-bone">
+                    {b.name}
+                  </Link>
+                ) : (
+                  <span className="text-bone">{b.name}</span>
+                )}
+              </span>
+            ))}
+          </nav>
+        )}
         <Index n={indexN}>{indexLabel}</Index>
         <SplitReveal as="h1" className="display-lg mt-8 max-w-[22ch]" text={h1} />
       </section>
@@ -58,7 +76,6 @@ export function LocalSeoPage({
             ))}
           </>
         )}
-
       </Reveal>
 
       <ContactCta />

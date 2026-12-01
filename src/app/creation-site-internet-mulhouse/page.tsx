@@ -1,32 +1,40 @@
 import { LocalSeoPage } from "@/components/seo/LocalSeoPage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { creationSiteFaq, creationSiteSections } from "@/content/local-seo";
-import { breadcrumbSchema, faqPageSchema, jsonLdGraph, localServiceSchema } from "@/lib/schema";
-import { pageMetadata } from "@/lib/seo";
+import { buildPageGraph, faqPageSchema, serviceSchema } from "@/lib/seo/jsonld";
+import { seoCopy } from "@/lib/seo/copy";
+import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
 
-export const metadata = pageMetadata({
-  title: "Création de site internet Mulhouse",
-  description:
-    "Création de site internet à Mulhouse : UX/UI, développement et mise en ligne pour PME et commerces du Haut-Rhin. Target Agency.",
-  path: "/creation-site-internet-mulhouse",
+const path = "/creation-site-internet-mulhouse";
+
+export const metadata = buildMetadata({
+  title: seoCopy.creationSite.title,
+  description: fitDescription(seoCopy.creationSite.description),
+  path,
 });
 
 export default function CreationSiteMulhousePage() {
-  const ld = jsonLdGraph(
-    breadcrumbSchema([
+  const ld = buildPageGraph({
+    path,
+    pageName: seoCopy.creationSite.h1,
+    pageDescription: seoCopy.creationSite.description,
+    breadcrumbs: [
       { name: "Accueil", path: "/" },
-      { name: "Création site internet Mulhouse", path: "/creation-site-internet-mulhouse" },
-    ]),
-    localServiceSchema("Création de site internet", "/creation-site-internet-mulhouse"),
-    faqPageSchema(creationSiteFaq),
-  );
+      { name: "Création site internet", path },
+    ],
+    extra: [serviceSchema("Création de site internet", path), faqPageSchema(creationSiteFaq)],
+  });
   return (
     <>
       <JsonLd data={ld} />
       <LocalSeoPage
         indexN="M2"
         indexLabel="Web"
-        h1="Création de site internet à Mulhouse"
+        h1={seoCopy.creationSite.h1}
+        breadcrumbs={[
+          { name: "Accueil", href: "/" },
+          { name: "Création site internet Mulhouse", href: path },
+        ]}
         sections={creationSiteSections}
         faq={creationSiteFaq}
       />

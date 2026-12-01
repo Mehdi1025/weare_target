@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
 import { cases } from "@/content/cases";
 import { posts } from "@/content/posts";
+import { siteConfig } from "@/lib/site-config";
 
 const localRoutes = [
   "/agence-marketing-mulhouse",
@@ -12,15 +12,32 @@ const localRoutes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticRoutes = ["", "/cases", "/blog", "/about-us", "/career", "/contacts", "/legal", ...localRoutes];
+  const staticRoutes = [
+    "",
+    "/cases",
+    "/blog",
+    "/about-us",
+    "/career",
+    "/contacts",
+    "/legal",
+    ...localRoutes,
+  ];
   return [
     ...staticRoutes.map((r) => ({
-      url: `${site.url}${r}`,
+      url: r === "" ? siteConfig.url : `${siteConfig.url}${r}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: r === "" ? 1 : r.startsWith("/agence-marketing") ? 0.9 : 0.8,
     })),
-    ...cases.map((c) => ({ url: `${site.url}/cases/${c.slug}`, lastModified: now, priority: 0.6 })),
-    ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}`, lastModified: new Date(p.date), priority: 0.6 })),
+    ...cases.map((c) => ({
+      url: `${siteConfig.url}/cases/${c.slug}`,
+      lastModified: now,
+      priority: 0.6,
+    })),
+    ...posts.map((p) => ({
+      url: `${siteConfig.url}/blog/${p.slug}`,
+      lastModified: new Date(p.date),
+      priority: 0.6,
+    })),
   ];
 }
